@@ -6,7 +6,7 @@ icon: download
 
 ## Requirements
 
-- PHP 8.5 or higher
+- PHP 8.6 or higher
 - cURL and JSON extensions
 - An HTTPS server, for webhooks only (long polling works anywhere)
 

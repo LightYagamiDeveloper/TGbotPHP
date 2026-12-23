@@ -24,7 +24,7 @@ né approvato da Telegram FZ-LLC.
 
 ## 3. Requisiti e dipendenze
 
-- PHP 8.5 o successivo, estensioni `curl` e `json`; `sodium` è opzionale per la
+- PHP 8.6 o successivo, estensioni `curl` e `json`; `sodium` è opzionale per la
   verifica Ed25519 dei Mini App.
 - Nessuna dipendenza runtime di terze parti. Le dipendenze di sviluppo (PHPUnit,
   PHPStan) sono elencate in `composer.json` e bloccate con checksum in

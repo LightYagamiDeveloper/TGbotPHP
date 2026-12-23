@@ -32,7 +32,7 @@ $bot->poll();
 
 ## Requirements
 
-- PHP 8.5 or later, with the `curl` and `json` extensions
+- PHP 8.6 or later, with the `curl` and `json` extensions
 - An HTTPS endpoint, only if you receive updates through a webhook
 - No runtime dependencies
 

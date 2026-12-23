@@ -9,7 +9,7 @@ Non includere token, segreti o dati personali nella segnalazione.
 ## Versioni supportate
 
 Solo l'ultima versione pubblicata riceve correzioni di sicurezza. La dipendenza
-minima è PHP (PHP: Hypertext Preprocessor) 8.5.
+minima è PHP (PHP: Hypertext Preprocessor) 8.6.
 
 ## Protezioni integrate
 

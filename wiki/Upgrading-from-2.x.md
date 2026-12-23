@@ -6,7 +6,7 @@ icon: arrow-up-right-dots
 
 3.0 fixes bugs that made 2.x unusable in several places (most methods threw a
 `TypeError`, uploads were broken, commands did not match), so upgrading is
-strongly recommended. It needs **PHP 8.5**.
+strongly recommended. It needs **PHP 8.6**.
 
 ## Constructor
 
