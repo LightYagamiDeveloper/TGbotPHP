@@ -4,8 +4,8 @@ Libreria PHP per la [Telegram Bot API](https://core.telegram.org/bots/api),
 con routing, middleware e conversazioni per costruire
 bot.
 
-[![Tests](https://github.com/LightYagami28/TGbotPHP/actions/workflows/tests.yml/badge.svg)](https://github.com/LightYagami28/TGbotPHP/actions/workflows/tests.yml)
-[![Code Analysis](https://github.com/LightYagami28/TGbotPHP/actions/workflows/analysis.yml/badge.svg)](https://github.com/LightYagami28/TGbotPHP/actions/workflows/analysis.yml)
+[![Tests](https://github.com/LightYagamiDeveloper/TGbotPHP/actions/workflows/tests.yml/badge.svg)](https://github.com/LightYagamiDeveloper/TGbotPHP/actions/workflows/tests.yml)
+[![Code Analysis](https://github.com/LightYagamiDeveloper/TGbotPHP/actions/workflows/analysis.yml/badge.svg)](https://github.com/LightYagamiDeveloper/TGbotPHP/actions/workflows/analysis.yml)
 [![PHP](https://img.shields.io/badge/PHP-8.5%2B-777bb4)](https://www.php.net/)
 [![PHPStan](https://img.shields.io/badge/PHPStan-level%2010-brightgreen)](https://phpstan.org/)
 [![Telegram Bot API](https://img.shields.io/badge/Bot%20API-10.4-2CA5E0?logo=telegram)](https://core.telegram.org/bots/api)
@@ -21,8 +21,18 @@ Fork di [OpenTelegramFiles/TGbotPHP](https://github.com/OpenTelegramFiles/TGbotP
 
 ## Installazione
 
+Il pacchetto non è ancora pubblicato su Packagist: va aggiunto il repository VCS.
+
 ```bash
-composer require lightyagami28/tgbotphp
+composer config repositories.tgbotphp vcs https://github.com/LightYagamiDeveloper/TGbotPHP
+composer require lightyagami28/tgbotphp:dev-main
+```
+
+In alternativa, da una copia locale del repository:
+
+```bash
+composer config repositories.tgbotphp path /percorso/TGbotPHP
+composer require lightyagami28/tgbotphp:@dev
 ```
 
 ## Uso rapido
