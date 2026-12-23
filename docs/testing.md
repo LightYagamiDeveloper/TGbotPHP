@@ -14,8 +14,7 @@ composer check         # both
 ```
 
 CI runs the test suite on PHP 8.6 (with coverage in the job summary; every line
-must be covered) and on PHP 8.6 (still in development, as a non-blocking job).
-PHPStan runs on every push and pull request.
+must be covered). PHPStan runs on every push and pull request.
 
 ## Test layout
 
