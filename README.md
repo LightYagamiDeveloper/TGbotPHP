@@ -11,7 +11,15 @@ bot.
 [![Telegram Bot API](https://img.shields.io/badge/Bot%20API-10.4-2CA5E0?logo=telegram)](https://core.telegram.org/bots/api)
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue)](LICENSE)
 
-Fork di [OpenTelegramFiles/TGbotPHP](https://github.com/OpenTelegramFiles/TGbotPHP).
+Fork di [OpenTelegramFiles/TGbotPHP](https://github.com/OpenTelegramFiles/TGbotPHP):
+il progetto originale resta dell'autore upstream e dei suoi contributori. Questo
+fork è mantenuto da Light Yagami e aggiunge le modifiche locali.
+
+## Stato
+
+Manutenuto da Light Yagami ([@LightYagami28](https://github.com/LightYagami28)).
+Il pacchetto non è ancora pubblicato su Packagist: si installa dal repository
+VCS (vedi sotto).
 
 ## Requisiti
 
