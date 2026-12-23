@@ -71,8 +71,11 @@ jobs:
       run: echo "$REGISTRY_TOKEN" | docker login ghcr.io -u "$REGISTRY_USER" --password-stdin
 
     - name: Build e push immagine
-      env:
-        IMAGE: ghcr.io/lightyagami28/tgbotphp:2.0.0
+      # Il GITHUB_TOKEN del workflow appartiene all'organizzazione che possiede
+      # il repository: il registry rifiuta (permission_denied) un namespace
+      # diverso, quindi il nome immagine deriva dal repository e non da un
+      # account personale.
       run: |
+        IMAGE="ghcr.io/${GITHUB_REPOSITORY,,}:2.0.0"
         docker build --tag "$IMAGE" .
         docker push "$IMAGE"
