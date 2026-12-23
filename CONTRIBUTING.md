@@ -20,7 +20,7 @@
 
 ## Linee guida
 
-- PHP 8.5 o successivo, stile PER-CS 2.0, `declare(strict_types=1)` in ogni file.
+- PHP 8.6 o successivo, stile PER-CS 2.0, `declare(strict_types=1)` in ogni file.
 - PHPStan deve passare al livello 10 senza baseline né `@phpstan-ignore`.
 - Zero errori, zero warning, zero soppressioni: correggi sempre la causa.
 - Non usare catch vuoti, fallback silenziosi o valori predefiniti che mascherino

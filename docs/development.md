@@ -81,7 +81,7 @@ For each method:
   php-cs-fixer check --diff   # or: php-cs-fixer fix
   ```
 
-- PHP 8.5+, `declare(strict_types=1)` everywhere
+- PHP 8.6+, `declare(strict_types=1)` everywhere
 - Full type hints, with generics in PHPDoc (`array<string, mixed>`)
 - PHPStan level 10 (max) with strict rules must pass, with no baseline and no
   `@phpstan-ignore`
@@ -92,7 +92,7 @@ For each method:
 
 | Workflow | Runs on | Checks |
 | --- | --- | --- |
-| `tests.yml` | push, pull request | PHPUnit on PHP 8.5 (with coverage in the job summary; 100% of lines) and 8.6 (in development, non-blocking) |
+| `tests.yml` | push, pull request | PHPUnit on PHP 8.6 (with coverage in the job summary; 100% of lines) |
 | `analysis.yml` | push, pull request | PHPStan level 10 |
 | `lint.yml` | push, pull request | Code style, workflows (actionlint, zizmor), links between Markdown files |
 | `security.yml` | push to main, pull request, daily | `composer audit` and a gitleaks scan. CodeQL has no PHP language. Dependency review needs the repository dependency graph |

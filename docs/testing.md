@@ -13,7 +13,7 @@ composer phpstan       # static analysis (level 10 + strict rules)
 composer check         # both
 ```
 
-CI runs the test suite on PHP 8.5 (with coverage in the job summary; every line
+CI runs the test suite on PHP 8.6 (with coverage in the job summary; every line
 must be covered) and on PHP 8.6 (still in development, as a non-blocking job).
 PHPStan runs on every push and pull request.
 

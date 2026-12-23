@@ -120,7 +120,7 @@ server {
         fastcgi_param SCRIPT_FILENAME $document_root/webhook.php;
         fastcgi_param TELEGRAM_BOT_TOKEN "...";
         fastcgi_param TELEGRAM_SECRET_TOKEN "...";
-        fastcgi_pass unix:/run/php/php8.5-fpm.sock;
+        fastcgi_pass unix:/run/php/php8.6-fpm.sock;
     }
 
     location / {

@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1
 
 # Base images pinned by digest (tag resolved 2026-11-21 from Docker Hub):
-# php:8.5-cli    -> sha256:f324fcb4dc009ac0470a7d614cd122499dcee3ca47a9bab620fc14c0eb759ba2
+# php:8.6-cli    -> sha256:9bc69093cdff73d2dcf12bc34f4c308b8496a27dc3e6a4d0c332877289c6bf13
 # composer:2     -> sha256:50ea4d33fdcde1adb0f045547295faa1548b33872e5f789dae5b02ce2fb5de93
 # Refresh both together with `docker buildx imagetools inspect <image>:<tag>`.
 

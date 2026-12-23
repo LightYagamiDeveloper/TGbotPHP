@@ -6,7 +6,7 @@ bot.
 
 [![Tests](https://github.com/LightYagamiDeveloper/TGbotPHP/actions/workflows/tests.yml/badge.svg)](https://github.com/LightYagamiDeveloper/TGbotPHP/actions/workflows/tests.yml)
 [![Code Analysis](https://github.com/LightYagamiDeveloper/TGbotPHP/actions/workflows/analysis.yml/badge.svg)](https://github.com/LightYagamiDeveloper/TGbotPHP/actions/workflows/analysis.yml)
-[![PHP](https://img.shields.io/badge/PHP-8.5%2B-777bb4)](https://www.php.net/)
+[![PHP](https://img.shields.io/badge/PHP-8.6%2B-777bb4)](https://www.php.net/)
 [![PHPStan](https://img.shields.io/badge/PHPStan-level%2010-brightgreen)](https://phpstan.org/)
 [![Telegram Bot API](https://img.shields.io/badge/Bot%20API-10.4-2CA5E0?logo=telegram)](https://core.telegram.org/bots/api)
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue)](LICENSE)
@@ -23,7 +23,7 @@ VCS (vedi sotto).
 
 ## Requisiti
 
-- PHP 8.5 o successivo, con estensioni `curl` e `json`.
+- PHP 8.6 o successivo, con estensioni `curl` e `json`.
 - Un endpoint HTTPS solo se si ricevono aggiornamenti tramite webhook.
 - Nessuna dipendenza runtime di terze parti.
 

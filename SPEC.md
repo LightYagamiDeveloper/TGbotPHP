@@ -16,13 +16,13 @@ fork di OpenTelegramFiles/TGbotPHP.
 
 | Componente | Valore | File |
 | --- | --- | --- |
-| PHP | `>=8.5` (CI su 8.5; 8.6 sperimentale e non bloccante) | `composer.json`, `.github/workflows/tests.yml` |
+| PHP | `^8.6` (CI su 8.6) | `composer.json`, `.github/workflows/tests.yml` |
 | Estensioni | `curl`, `json` obbligatorie; `sodium` facoltativa | `composer.json` |
 | Bot API coperta | 10.4 | `tools/bot-api.json` |
 | PHPUnit | ^13.4 | `composer.json` |
 | PHPStan | ^2.3, livello 10 (+ phpstan-phpunit ^2.1, phpstan-strict-rules ^2.1) | `composer.json`, `phpstan.neon.dist` |
 | Stile del codice | PER-CS 2.0 con php-cs-fixer | `.php-cs-fixer.dist.php`, `lint.yml` |
-| Docker | `php:8.5-cli`, multi-stage, utente non root | `Dockerfile` |
+| Docker | `php:8.6-cli`, multi-stage, utente non root | `Dockerfile` |
 | actions/checkout | v7.0.1 (SHA) | `tests.yml` |
 | shivammathur/setup-php | 2.40.0 (SHA) | `tests.yml` |
 

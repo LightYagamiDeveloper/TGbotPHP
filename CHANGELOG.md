@@ -43,9 +43,8 @@ Versioning](https://semver.org/spec/v2.0.0.html).
 - Removed the deprecated `WebhookValidator::TELEGRAM_IP_RANGES` constant; use
   `WebhookValidator::telegramIpRanges()` so Telegram's ranges are loaded from
   the maintained JSON file.
-- **Requires PHP 8.5.** PHP 8.4 is no longer supported. CI runs on PHP 8.5
-  (coverage) and PHP 8.6 (in development, non-blocking). This is a breaking
-  change.
+- **Requires PHP 8.6.** PHP 8.5 is no longer supported. CI runs on PHP 8.6
+  (coverage). This is a breaking change.
 
 ### Deprecated
 
