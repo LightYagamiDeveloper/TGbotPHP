@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "metadata": {
+    "source": "local",
+    "provider": null,
+    "organization": null,
+    "repositoryId": null,
+    "repositoryName": null,
+    "createdAt": "2026-12-27T20:48:07.827Z",
+    "updatedAt": "2026-12-27T20:48:07.827Z",
+    "languages": [
+      "Dockerfile",
+      "JSON",
+      "Markdown",
+      "PHP",
+      "XML",
+      "YAML"
+    ]
+  },
+  "tools": [
+    {
+      "toolId": "markdownlint",
+      "localConfigurationFile": ".markdownlint.json",
+      "useLocalConfigurationFile": true,
+      "patterns": []
+    }
+  ],
+  "exclude": []
+}
