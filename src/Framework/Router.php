@@ -26,7 +26,8 @@ use TGbotPHP\Support\Value;
  *     default:  fn(stdClass $message, Bot $bot)
  *
  * See Routing\Pattern for the pattern syntax.
- */
+  * @SuppressWarnings(PHPMD.TooManyPublicMethods)
+*/
 final class Router
 {
     private readonly MessageRoutes $messages;

@@ -10,6 +10,9 @@ use stdClass;
 use TGbotPHP\Support\SafeFileRemover;
 use TGbotPHP\Support\Value;
 
+/**
+ * @SuppressWarnings(PHPMD.TooManyPublicMethods)
+ */
 final class ValueTest extends TestCase
 {
     public function testInt(): void

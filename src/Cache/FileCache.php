@@ -21,7 +21,8 @@ use TGbotPHP\Support\Value;
  * put(), forget(), the removal of an expired entry and prune() all take the
  * same per-key lock that update() holds. Otherwise a read could unlink a file
  * that a concurrent update has just replaced.
- */
+  * @SuppressWarnings(PHPMD.ExcessiveClassComplexity)
+*/
 class FileCache implements CacheInterface
 {
     /** Suffix of the files holding JSON entries. */

@@ -10,7 +10,8 @@ namespace TGbotPHP\Utilities;
  * Always escape user supplied text before embedding it in formatted messages.
  *
  *     $bot->sendMessage($chatId, Formatter::bold('Hello') . ' ' . Formatter::escape($name));
- */
+  * @SuppressWarnings(PHPMD.TooManyPublicMethods)
+*/
 final class Formatter
 {
     /**

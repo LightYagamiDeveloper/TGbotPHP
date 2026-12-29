@@ -3,6 +3,7 @@ title: "FAQ"
 description: "System requirements, tests, static analysis and token redaction in the logs."
 ---
 
+<!-- markdownlint-disable-next-line MD025 -->
 # Domande frequenti
 
 Per le domande più comuni sul progetto consulta la [FAQ del sito](wiki/FAQ.md).

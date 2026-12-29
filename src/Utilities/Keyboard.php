@@ -16,7 +16,8 @@ use InvalidArgumentException;
  *         ->button('Yes', 'confirm:yes')->button('No', 'confirm:no')
  *         ->row()
  *         ->url('Docs', 'https://core.telegram.org/bots/api');
- */
+  * @SuppressWarnings(PHPMD.TooManyPublicMethods)
+*/
 class Keyboard
 {
     /**

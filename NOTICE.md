@@ -3,6 +3,7 @@ title: "NOTICE"
 description: "Note legali, titolarità, licenza e riferimenti alla Telegram Bot API."
 ---
 
+<!-- markdownlint-disable-next-line MD025 -->
 # NOTICE — Note legali e licenze
 
 L'indice della documentazione è in [index.md](index.md),

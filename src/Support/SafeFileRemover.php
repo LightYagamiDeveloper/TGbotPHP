@@ -29,20 +29,10 @@ final class SafeFileRemover
         $safe = [];
 
         foreach ($paths as $path) {
-            $name = basename($path);
-
-            if ($name === '' || $name === '.' || $name === '..' || preg_match('/[\\\\\/]/', $name) === 1) {
-                continue;
+            $candidate = self::safeCandidate($path, $prefix);
+            if ($candidate !== null) {
+                $safe[] = $candidate;
             }
-
-            $real = realpath($path);
-
-            if ($real === false || !str_starts_with($real, $prefix) || is_dir($real)) {
-                continue;
-            }
-
-            // Delete the entry itself, not the target of a possible symlink.
-            $safe[] = $prefix . $name;
         }
 
         if ($safe !== []) {
@@ -50,5 +40,23 @@ final class SafeFileRemover
             // receives only paths canonicalized above.
             array_map('unlink', $safe);
         }
+    }
+
+    private static function safeCandidate(string $path, string $prefix): ?string
+    {
+        $name = basename($path);
+
+        if ($name === '' || $name === '.' || $name === '..' || preg_match('/[\\\\\/]/', $name) === 1) {
+            return null;
+        }
+
+        $real = realpath($path);
+
+        if ($real === false || !str_starts_with($real, $prefix) || is_dir($real)) {
+            return null;
+        }
+
+        // Delete the entry itself, not the target of a possible symlink.
+        return $prefix . $name;
     }
 }

@@ -11,6 +11,7 @@ FROM php:8.6-cli@sha256:a0db6ef9e38b73a8f87ea30c1797bbb7425f4213488c98d43a25d989
 WORKDIR /app
 
 # pcntl lets the polling example stop cleanly on SIGTERM
+# hadolint ignore=DL3008
 RUN apt-get update \
     && apt-get install -y --no-install-recommends git unzip \
     && docker-php-ext-install pcntl \

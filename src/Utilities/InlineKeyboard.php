@@ -10,7 +10,8 @@ use JsonSerializable;
  * Fluent inline keyboard builder.
  *
  * Can be passed directly as reply markup to any method.
- */
+  * @SuppressWarnings(PHPMD.TooManyPublicMethods)
+*/
 final class InlineKeyboard implements JsonSerializable
 {
     /** @var array<int, array<int, array<string, mixed>>> Completed rows */

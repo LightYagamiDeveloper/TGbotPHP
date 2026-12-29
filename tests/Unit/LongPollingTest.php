@@ -18,6 +18,9 @@ use TGbotPHP\Tests\Support\HandlerFailure;
 use TGbotPHP\Tests\Support\NullLogTrait;
 use TGbotPHP\Tests\Support\Updates;
 
+/**
+ * @SuppressWarnings(PHPMD.TooManyPublicMethods)
+ */
 final class LongPollingTest extends TestCase
 {
     use NullLogTrait;

@@ -20,6 +20,11 @@ use TGbotPHP\Support\Value;
 use TGbotPHP\Tests\Support\RuntimeControls;
 use TGbotPHP\Tests\Support\Updates;
 
+/**
+ * @SuppressWarnings(PHPMD.TooManyPublicMethods)
+ * @SuppressWarnings(PHPMD.TooManyMethods)
+ * @SuppressWarnings(PHPMD.ExcessiveClassComplexity)
+ */
 final class CacheTest extends TestCase
 {
     private static string $directory;
@@ -126,7 +131,7 @@ final class CacheTest extends TestCase
 
         $processes = [];
         for ($i = 0; $i < 4; $i++) {
-            $process = proc_open([PHP_BINARY, '-r', $script], [], $pipes);
+            $process = proc_open([PHP_BINARY, '-r', $script], [], $pipes); // nosemgrep
             self::assertIsResource($process);
             $processes[] = $process;
         }

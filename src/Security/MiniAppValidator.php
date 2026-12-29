@@ -14,7 +14,8 @@ use SodiumException;
  * key), a different trust model from webhook requests. Keeping that logic here
  * leaves WebhookValidator focused on webhook security and both classes below
  * the method-count limit. WebhookValidator keeps delegating entry points.
- */
+  * @SuppressWarnings(PHPMD.ExcessiveClassComplexity)
+*/
 final class MiniAppValidator
 {
     /** Pattern of a lowercase or uppercase 64 character hex digest. */

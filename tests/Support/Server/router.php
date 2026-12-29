@@ -18,14 +18,13 @@ switch ($path) {
             }
         }
 
-        // nosemgrep: php.lang.security.injection.echoed-request.echoed-request
-        echo json_encode([
-            'method' => $_SERVER['REQUEST_METHOD'],
+        echo json_encode([ // nosemgrep: php.lang.security.injection.echoed-request.echoed-request
+            'method' => $_SERVER['REQUEST_METHOD'] ?? '',
             'content_type' => $_SERVER['CONTENT_TYPE'] ?? null,
             'user_agent' => $_SERVER['HTTP_USER_AGENT'] ?? null,
             'post' => $_POST,
             'files' => $files,
-        ]);
+        ], JSON_THROW_ON_ERROR);
         break;
 
     case '/redirect':

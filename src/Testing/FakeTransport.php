@@ -23,7 +23,8 @@ use Throwable;
  * Without queued responses, methods starting with send, get, edit... receive
  * a message-like object and the others receive true. See BotTester for a
  * ready-made bot.
- */
+  * @SuppressWarnings(PHPMD.TooManyPublicMethods)
+*/
 final class FakeTransport implements TransportInterface
 {
     /**

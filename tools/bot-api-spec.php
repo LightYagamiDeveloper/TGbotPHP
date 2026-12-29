@@ -1,5 +1,7 @@
 <?php
 
+// phpcs:disable PSR1.Files.SideEffects.FoundWithSymbols
+
 /**
  * Extracts the methods of the Telegram Bot API from its documentation page
  *

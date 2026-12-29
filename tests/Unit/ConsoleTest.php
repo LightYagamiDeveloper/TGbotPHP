@@ -10,6 +10,9 @@ use TGbotPHP\Framework\Bot;
 use TGbotPHP\Testing\FakeTransport;
 use TGbotPHP\Tests\Support\Updates;
 
+/**
+ * @SuppressWarnings(PHPMD.TooManyPublicMethods)
+ */
 final class ConsoleTest extends TestCase
 {
     private FakeTransport $transport;

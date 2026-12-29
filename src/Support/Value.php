@@ -117,16 +117,24 @@ final class Value
             return null;
         }
 
+        $contents = self::readSecretFile($name);
+
+        return $contents !== '' ? $contents : null;
+    }
+
+    private static function readSecretFile(string $name): string
+    {
         $directory = getenv('TGBOTPHP_SECRETS_DIR');
         $directory = is_string($directory) && $directory !== '' ? $directory : '/run/secrets';
         $file = rtrim($directory, '/\\') . DIRECTORY_SEPARATOR . $name;
 
-        $contents = is_file($file) && is_readable($file)
-            ? GuardedCall::run(static fn(): string|false => file_get_contents($file))
-            : false;
-        $contents = is_string($contents) ? rtrim($contents, "\r\n") : '';
+        if (!is_file($file) || !is_readable($file)) {
+            return '';
+        }
 
-        return $contents !== '' ? $contents : null;
+        $contents = GuardedCall::run(static fn(): string|false => file_get_contents($file));
+
+        return is_string($contents) ? rtrim($contents, "\r\n") : '';
     }
 
     /** Return the value only when it is a decoded JSON object. */
