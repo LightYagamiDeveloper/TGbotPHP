@@ -23,7 +23,7 @@ use TGbotPHP\Framework\Bot;
 final class BotTester
 {
     /** Well-formed token that is not a real bot's. */
-    public const string TOKEN = '123456789:AAHdqTcvCH1vGWJxfSeofSAs0K5PALDsaw';
+    public const string TOKEN = '123456789:TEST_BOT_TOKEN_NOT_REAL_000000000000';
 
     /** Bot under test. */
     public readonly Bot $bot;

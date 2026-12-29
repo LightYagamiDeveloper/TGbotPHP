@@ -148,30 +148,15 @@ EOF);
     private function setWebhook(array $argv): int
     {
         $url = $this->getOption($argv, 'url');
-
         if ($url === null || $url === '') {
             $this->error('--url is required');
-
             return 1;
         }
 
-        $secret = $this->getOption($argv, 'secret');
-
-        if ($secret !== null && $secret !== '') {
-            $this->warn('--secret puts the webhook secret on the command line, where shell '
-                . 'history and the process list can read it; prefer the TELEGRAM_SECRET_TOKEN '
-                . 'environment variable');
-        }
-
-        if ($secret === null || $secret === '') {
-            $secret = getenv('TELEGRAM_SECRET_TOKEN');
-            $secret = is_string($secret) && $secret !== '' ? $secret : null;
-        }
-
+        $secret = $this->resolveWebhookSecret($argv);
         if ($secret === null) {
             $this->error('webhook:set requires --secret or TELEGRAM_SECRET_TOKEN. '
                 . 'handle() answers 403 without a secret');
-
             return 1;
         }
 
@@ -180,10 +165,26 @@ EOF);
             dropPendingUpdates: $this->hasFlag($argv, 'drop-pending'),
             secretToken: $secret,
         );
-
         $this->write('Webhook set');
 
         return 0;
+    }
+
+    /**
+     * @param string[] $argv
+     */
+    private function resolveWebhookSecret(array $argv): ?string
+    {
+        $secret = $this->getOption($argv, 'secret');
+        if (is_string($secret) && $secret !== '') {
+            $this->warn('--secret puts the webhook secret on the command line, where shell '
+                . 'history and the process list can read it; prefer the TELEGRAM_SECRET_TOKEN '
+                . 'environment variable');
+            return $secret;
+        }
+
+        $env = getenv('TELEGRAM_SECRET_TOKEN');
+        return is_string($env) && $env !== '' ? $env : null;
     }
 
     /**

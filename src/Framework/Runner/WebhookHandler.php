@@ -6,7 +6,6 @@ namespace TGbotPHP\Framework\Runner;
 
 use JsonException;
 use stdClass;
-use TGbotPHP\Cache\CacheInterface;
 use TGbotPHP\Core\UpdateParser;
 use TGbotPHP\Framework\Bot;
 use TGbotPHP\Security\LogRedactor;
@@ -162,12 +161,11 @@ final readonly class WebhookHandler
 
     private function dispatch(stdClass $update, bool $respondFirst): bool
     {
-        $updateId = self::updateId($update);
-        $dedup = $this->bot->updateDedupCache();
+        $updateId = Value::nullableInt($update->update_id ?? null);
+        $dedup = new WebhookDeduplicator($this->bot->updateDedupCache());
 
-        if ($this->isDuplicate($dedup, $updateId)) {
+        if ($dedup->isDuplicate($updateId)) {
             self::respond(200);
-
             return true;
         }
 
@@ -177,61 +175,32 @@ final readonly class WebhookHandler
         }
 
         $accepted = $this->process($update, $dedup, $updateId);
-
         if (!$accepted || !$respondFirst) {
-            self::answer($accepted);
+            self::respond($accepted ? 200 : 500);
         }
 
         return $accepted;
     }
 
-    private static function updateId(stdClass $update): ?int
-    {
-        return Value::nullableInt($update->update_id ?? null);
-    }
-
-    private static function answer(bool $accepted): void
-    {
-        self::respond($accepted ? 200 : 500);
-    }
-
     /**
      * @return bool False when a handler failed and Telegram must retry the update
      */
-    private function process(stdClass $update, ?CacheInterface $dedup, ?int $updateId): bool
+    private function process(stdClass $update, WebhookDeduplicator $dedup, ?int $updateId): bool
     {
         $this->bot->setHandlingWebhook(true);
 
         try {
             $this->bot->processUpdate($update);
-
             return true;
         } catch (Throwable $e) {
             error_log('TGbotPHP: unhandled ' . $e::class . ': ' . LogRedactor::safeExceptionMessage($e));
-
             if ($this->bot->getConfig()->acknowledgeHandlerErrors) {
                 return true;
             }
-
-            $this->release($dedup, $updateId);
-
+            $dedup->release($updateId);
             return false;
         } finally {
             $this->bot->setHandlingWebhook(false);
-        }
-    }
-
-    /** True when the update id was already claimed by an earlier delivery. */
-    private function isDuplicate(?CacheInterface $dedup, ?int $updateId): bool
-    {
-        return $dedup !== null && $updateId !== null && !$this->claim($dedup, $updateId);
-    }
-
-    /** Forget the update id so Telegram's retry is processed. */
-    private function release(?CacheInterface $dedup, ?int $updateId): void
-    {
-        if ($dedup !== null && $updateId !== null) {
-            $dedup->forget(self::dedupKey($updateId));
         }
     }
 
@@ -250,30 +219,5 @@ final readonly class WebhookHandler
         if (!headers_sent()) {
             http_response_code($statusCode);
         }
-    }
-
-    /**
-     * Remember the update id atomically. A concurrent delivery sees the claim and skips the handlers.
-     */
-    private function claim(CacheInterface $cache, int $updateId): bool
-    {
-        $claimed = false;
-
-        $cache->update(self::dedupKey($updateId), static function (mixed $existing) use (&$claimed): array {
-            if ($existing !== null) {
-                return is_array($existing) ? $existing : ['seen' => true];
-            }
-
-            $claimed = true;
-
-            return ['seen' => true];
-        }, 86400);
-
-        return $claimed;
-    }
-
-    private static function dedupKey(int $updateId): string
-    {
-        return 'webhook-update:' . $updateId;
     }
 }

@@ -42,7 +42,7 @@ jobs:
     - name: The CLI runs
       run: docker run --rm tgbotphp:ci php bin/tgbot version
     - name: The library loads
-      run: docker run --rm tgbotphp:ci php -r 'require "vendor/autoload.php"; new TGbotPHP\Framework\Bot("123456789:AAHdqTcvCH1vGWJxfSeofSAs0K5PALDsaw"); echo "ok\n";'
+      run: docker run --rm tgbotphp:ci php -r 'require "vendor/autoload.php"; new TGbotPHP\Framework\Bot("123456789:TEST_BOT_TOKEN_NOT_REAL_000000000000"); echo "ok\n";'
     - name: Runs as an unprivileged user
       run: test "$(docker run --rm tgbotphp:ci id -u)" != "0"
     - name: Contains no tests, docs or dev dependencies

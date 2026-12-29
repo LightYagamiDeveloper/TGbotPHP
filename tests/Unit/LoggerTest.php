@@ -118,7 +118,7 @@ final class LoggerTest extends TestCase
             new Logger($path)->info('chat {chat_id} said {text} with {token}', [
                 'chat_id' => 42,
                 'text' => 'hello',
-                'token' => '123456789:AAHdqTcvCH1vGWJxfSeofSAs0K5PALDsaw',
+                'token' => '123456789:TEST_BOT_TOKEN_NOT_REAL_000000000000',
             ]);
 
             if (PHP_OS_FAMILY === 'Windows') {

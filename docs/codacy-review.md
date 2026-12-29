@@ -4,7 +4,6 @@ description: "The Codacy findings for TGbotPHP, with the counts and the false po
 aggiornato: 2026-11-22
 ---
 
-<!-- markdownlint-disable-next-line MD025 -->
 # Revisione finding Codacy — TGbotPHP
 
 ## Metodo

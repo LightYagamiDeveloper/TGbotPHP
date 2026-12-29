@@ -33,7 +33,7 @@ final class CurlTransportTest extends TestCase
         $port = self::freePort();
         self::$baseUrl = "http://127.0.0.1:$port";
 
-        $server = proc_open( // nosemgrep
+        $server = proc_open(
             [PHP_BINARY, '-S', "127.0.0.1:$port", dirname(__DIR__) . '/Support/Server/router.php'],
             [1 => ['file', PHP_OS_FAMILY === 'Windows' ? 'NUL' : '/dev/null', 'w'], 2 => ['file',
                 PHP_OS_FAMILY === 'Windows' ? 'NUL' : '/dev/null', 'w']],

@@ -22,8 +22,3 @@ parameters:
     reportAnyTypeWideningInVarTag: true
     reportWrongPhpDocTypeInVarTag: true
     reportUnmatchedIgnoredErrors: true
-    ignoreErrors:
-        -
-            identifier: phpDoc.parseError
-            message: '#@SuppressWarnings has invalid value#'
-            reportUnmatched: false
