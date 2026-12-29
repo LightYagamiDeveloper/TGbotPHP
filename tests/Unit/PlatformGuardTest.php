@@ -158,7 +158,7 @@ final class PlatformGuardTest extends TestCase
         putenv('USERNAME=tester');
 
         try {
-            $guard = new WindowsPrivateFileGuard(true);
+            $guard = new WindowsPrivateFileGuard();
 
             self::assertTrue($guard->restrict($path));
             self::assertTrue($guard->isRestricted($path));
@@ -177,7 +177,7 @@ final class PlatformGuardTest extends TestCase
         putenv('USERDOMAIN=TESTDOMAIN');
         putenv('USERNAME=tester');
 
-        $guard = new WindowsPrivateFileGuard(true);
+        $guard = new WindowsPrivateFileGuard();
 
         self::assertFalse($guard->restrict(sys_get_temp_dir() . '/bad"path'));
     }

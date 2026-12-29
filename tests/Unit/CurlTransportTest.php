@@ -6,6 +6,7 @@ namespace TGbotPHP\Tests\Unit;
 
 use CURLStringFile;
 use PHPUnit\Framework\TestCase;
+use Symfony\Component\Process\Process;
 use TGbotPHP\Core\ApiClient;
 use TGbotPHP\Exceptions\NetworkException;
 use TGbotPHP\Http\CurlTransport;
@@ -22,8 +23,7 @@ use TGbotPHP\Tests\Support\RuntimeControls;
  */
 final class CurlTransportTest extends TestCase
 {
-    /** @var resource|null */
-    private static $server = null;
+    private static ?Process $server = null;
 
     private static string $baseUrl;
 
@@ -33,13 +33,9 @@ final class CurlTransportTest extends TestCase
         $port = self::freePort();
         self::$baseUrl = "http://127.0.0.1:$port";
 
-        $server = proc_open(
-            [PHP_BINARY, '-S', "127.0.0.1:$port", dirname(__DIR__) . '/Support/Server/router.php'],
-            [1 => ['file', PHP_OS_FAMILY === 'Windows' ? 'NUL' : '/dev/null', 'w'], 2 => ['file',
-                PHP_OS_FAMILY === 'Windows' ? 'NUL' : '/dev/null', 'w']],
-            $pipes,
-        );
-        self::assertIsResource($server);
+        $server = new Process([PHP_BINARY, '-S', "127.0.0.1:$port", dirname(__DIR__) . '/Support/Server/router.php']);
+        $server->disableOutput();
+        $server->start();
         self::$server = $server;
 
         for ($i = 0; $i < 100; $i++) {
@@ -58,8 +54,7 @@ final class CurlTransportTest extends TestCase
     public static function tearDownAfterClass(): void
     {
         if (self::$server !== null) {
-            proc_terminate(self::$server);
-            proc_close(self::$server);
+            self::$server->stop();
             self::$server = null;
         }
     }

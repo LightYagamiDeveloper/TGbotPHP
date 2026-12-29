@@ -7,6 +7,7 @@ namespace TGbotPHP\Tests\Unit;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use ReflectionMethod;
+use Symfony\Component\Process\Process;
 use TGbotPHP\Cache\ArrayCache;
 use TGbotPHP\Cache\CacheInterface;
 use TGbotPHP\Cache\FileCache;
@@ -50,13 +51,13 @@ final class FileCacheLockingTest extends TestCase
 
         $processes = [];
         for ($i = 0; $i < 4; $i++) {
-            $process = proc_open([PHP_BINARY, $worker, $autoload, self::$directory], [], $pipes);
-            self::assertIsResource($process);
+            $process = new Process([PHP_BINARY, $worker, $autoload, self::$directory]);
+            $process->start();
             $processes[] = $process;
         }
 
         foreach ($processes as $process) {
-            self::assertSame(0, proc_close($process));
+            self::assertSame(0, $process->wait());
         }
 
         self::assertSame(200, $cache->get('shared-counter'));
@@ -84,8 +85,8 @@ final class FileCacheLockingTest extends TestCase
             var_export(self::$directory, true),
             var_export($ready, true),
         );
-        $process = proc_open([PHP_BINARY, '-r', $script], [], $pipes);
-        self::assertIsResource($process);
+        $process = new Process([PHP_BINARY, '-r', $script]);
+        $process->start();
 
         $deadline = time() + 5;
         while (!is_file($ready) && time() < $deadline) {
@@ -94,7 +95,7 @@ final class FileCacheLockingTest extends TestCase
         self::assertFileExists($ready);
 
         $seen = $cache->get('race');
-        self::assertSame(0, proc_close($process));
+        self::assertSame(0, $process->wait());
         self::assertSame('new', $seen);
         @unlink($ready);
     }
@@ -175,8 +176,8 @@ final class FileCacheLockingTest extends TestCase
             var_export($ready, true),
             var_export($file, true),
         );
-        $process = proc_open([PHP_BINARY, '-r', $script], [], $pipes);
-        self::assertIsResource($process);
+        $process = new Process([PHP_BINARY, '-r', $script]);
+        $process->start();
         $deadline = time() + 5;
         while (!is_file($ready) && time() < $deadline) {
             usleep(20_000);
@@ -185,7 +186,7 @@ final class FileCacheLockingTest extends TestCase
 
         try {
             self::assertSame(0, $cache->prune());
-            self::assertSame(0, proc_close($process));
+            self::assertSame(0, $process->wait());
         } finally {
             @unlink($ready);
             $cache->flush();
@@ -210,8 +211,8 @@ final class FileCacheLockingTest extends TestCase
             var_export($ready, true),
             var_export($file, true),
         );
-        $process = proc_open([PHP_BINARY, '-r', $script], [], $pipes);
-        self::assertIsResource($process);
+        $process = new Process([PHP_BINARY, '-r', $script]);
+        $process->start();
         $deadline = time() + 5;
         while (!is_file($ready) && time() < $deadline) {
             usleep(20_000);
@@ -220,7 +221,7 @@ final class FileCacheLockingTest extends TestCase
 
         try {
             self::assertNull($cache->get('expire-race'));
-            self::assertSame(0, proc_close($process));
+            self::assertSame(0, $process->wait());
         } finally {
             @unlink($ready);
             $cache->flush();
