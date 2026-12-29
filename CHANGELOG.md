@@ -8,6 +8,11 @@ Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Changed
+
+- README: nota di derivazione con i crediti al progetto upstream e sezione
+  sullo stato del fork.
+
 ### Added
 
 - **Full Telegram Bot API 10.4 coverage**: Added support for 8 new methods
