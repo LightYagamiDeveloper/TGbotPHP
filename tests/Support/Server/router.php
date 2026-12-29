@@ -18,6 +18,7 @@ switch ($path) {
             }
         }
 
+        // nosemgrep: php.lang.security.injection.echoed-request.echoed-request
         echo json_encode([
             'method' => $_SERVER['REQUEST_METHOD'],
             'content_type' => $_SERVER['CONTENT_TYPE'] ?? null,
