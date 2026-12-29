@@ -6,7 +6,9 @@
     "headings": false
   },
   "MD041": false,
-  "MD024": {
+  "MD025": {
+    "front_matter_title": ""
+  },  "MD024": {
     "siblings_only": true
   }
 }

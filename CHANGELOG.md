@@ -33,7 +33,7 @@ Versioning](https://semver.org/spec/v2.0.0.html).
 - Fixed directory and file permission checks on Windows in test suite
   (`CacheTest`, `LoggerTest`, `FullCoverageTest`).
 
-### Changed
+### Changed (Config and WebhookValidator)
 
 - The webhook and local-file options of `Config` are set with immutable
   `with*()` methods: `withUnauthenticatedWebhook()`, `withWebhookBodyLimit()`,
