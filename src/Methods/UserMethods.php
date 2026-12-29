@@ -10,6 +10,7 @@ use TGbotPHP\Exceptions\ApiException;
 use TGbotPHP\Exceptions\StorageException;
 use TGbotPHP\Http\TransportInterface;
 use TGbotPHP\Support\GuardedCall;
+use TGbotPHP\Support\Platform\PlatformGuard;
 use TGbotPHP\Support\SafeFileRemover;
 use TGbotPHP\Support\Value;
 
@@ -29,9 +30,9 @@ trait UserMethods
     abstract public function getTransport(): TransportInterface;
 
     /**
-     * Get basic information about the bot.
+     * Get full information about the bot: its settings and capabilities.
      *
-     * @return array<string, mixed> User
+     * @return array<string, mixed> BotFullInfo
      *
      * @see https://core.telegram.org/bots/api#getme
      */
@@ -205,6 +206,11 @@ trait UserMethods
     /**
      * Stream a download to a temporary file and rename it on success.
      *
+     * The temporary file is owner-only before the rename (POSIX 0600 /
+     * Windows NTFS ACL), so the destination never appears with broader
+     * permissions than the owner's. Transports that restrict the file
+     * themselves (CurlTransport) make this a no-op.
+     *
      * @throws StorageException When the download fails or the rename fails
      */
     private function downloadToDisk(string $url, string $destination, int $timeout): string
@@ -213,6 +219,10 @@ trait UserMethods
 
         try {
             self::checkDownloadStatus($this->getTransport()->download($url, $tmp, $timeout));
+
+            // Best effort, like PrivateFile::create(): the download still
+            // completes when the platform cannot tighten the file.
+            PlatformGuard::current()->restrict($tmp);
 
             if (GuardedCall::run(static fn(): bool => rename($tmp, $destination)) !== true) {
                 throw new StorageException("Unable to write file: $destination");

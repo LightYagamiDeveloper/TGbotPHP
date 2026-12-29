@@ -232,6 +232,37 @@ final class CacheTest extends TestCase
         rmdir($directory);
     }
 
+    public function testFileCacheRestrictsAPreExistingDirectory(): void
+    {
+        $directory = sys_get_temp_dir() . '/tgbotphp-pre-' . bin2hex(random_bytes(3));
+        mkdir($directory, 0777, true);
+        chmod($directory, 0777);
+
+        try {
+            $cache = new FileCache($directory);
+            $cache->put('key', 'value');
+            self::assertSame('value', $cache->get('key'));
+
+            $guard = PlatformGuard::current();
+
+            if (PHP_OS_FAMILY === 'Windows') {
+                self::assertTrue($guard->isRestricted($directory), $guard->describe());
+            } else {
+                $perms = fileperms($directory);
+                self::assertIsInt($perms);
+                self::assertSame('0700', substr(sprintf('%o', $perms), -4));
+            }
+        } finally {
+            @chmod($directory, 0700);
+            $files = glob($directory . '/*');
+
+            foreach ($files === false ? [] : $files as $file) {
+                @unlink($file);
+            }
+            rmdir($directory);
+        }
+    }
+
     public function testFileCacheDoesNotRestoreObjects(): void
     {
         $cache = new FileCache(self::$directory);

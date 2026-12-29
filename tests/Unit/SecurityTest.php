@@ -6,12 +6,19 @@ namespace TGbotPHP\Tests\Unit;
 
 use PHPUnit\Framework\Attributes\RequiresPhpExtension;
 use PHPUnit\Framework\TestCase;
+use ReflectionMethod;
+use TGbotPHP\Core\Config;
+use TGbotPHP\Framework\Bot;
+use TGbotPHP\Framework\Runner\WebhookHandler;
 use TGbotPHP\Security\LogRedactor;
 use TGbotPHP\Security\WebhookValidator;
+use TGbotPHP\Testing\FakeTransport;
 use TGbotPHP\Tests\Support\Updates;
 
 final class SecurityTest extends TestCase
 {
+    /** A webhook secret that satisfies the 16-256 character rule. */
+    private const string IP_SECRET = 'ip-verification-secret';
     public function testSecretTokenValidation(): void
     {
         self::assertFalse(WebhookValidator::validate('', null));
@@ -234,6 +241,106 @@ final class SecurityTest extends TestCase
         self::assertTrue(WebhookValidator::isTelegramIp('10.0.0.1', ['10.0.0.1/32']));
         self::assertFalse(WebhookValidator::isTelegramIp('2001:db8::1'));
         self::assertFalse(WebhookValidator::isTelegramIp('::ffff:149.154.167.220'));
+    }
+
+    public function testWebhookIpVerificationAcceptsTelegramRange(): void
+    {
+        $bot = new Bot(
+            new Config(Updates::TOKEN, secretToken: self::IP_SECRET)->withTelegramIpVerification(),
+            transport: new FakeTransport(),
+        );
+        $calls = 0;
+        $bot->command('start', function () use (&$calls): void {
+            $calls++;
+        });
+
+        $previous = self::withRemoteAddr('149.154.167.220');
+        try {
+            self::assertTrue($bot->handle(Updates::json(Updates::message('/start')), self::IP_SECRET));
+            self::assertSame(1, $calls);
+        } finally {
+            self::restoreRemoteAddr($previous);
+        }
+    }
+
+    public function testWebhookIpVerificationRejectsOtherAddresses(): void
+    {
+        $bot = new Bot(
+            new Config(Updates::TOKEN, secretToken: self::IP_SECRET)->withTelegramIpVerification(),
+            transport: new FakeTransport(),
+        );
+        $calls = 0;
+        $bot->command('start', function () use (&$calls): void {
+            $calls++;
+        });
+        $body = Updates::json(Updates::message('/start'));
+
+        foreach (['8.8.8.8', '149.154.176.1'] as $address) {
+            $previous = self::withRemoteAddr($address);
+            try {
+                self::assertFalse($bot->handle($body, self::IP_SECRET), $address);
+                self::assertSame(0, $calls, $address);
+
+                $rejection = new ReflectionMethod(WebhookHandler::class, 'rejection');
+                self::assertSame(403, $rejection->invoke(new WebhookHandler($bot), self::IP_SECRET), $address);
+            } finally {
+                self::restoreRemoteAddr($previous);
+            }
+        }
+    }
+
+    public function testWebhookIpVerificationIsOffByDefault(): void
+    {
+        $bot = new Bot(new Config(Updates::TOKEN, secretToken: self::IP_SECRET), transport: new FakeTransport());
+        $calls = 0;
+        $bot->command('start', function () use (&$calls): void {
+            $calls++;
+        });
+
+        $previous = self::withRemoteAddr('8.8.8.8');
+        try {
+            self::assertTrue($bot->handle(Updates::json(Updates::message('/start')), self::IP_SECRET));
+            self::assertSame(1, $calls);
+        } finally {
+            self::restoreRemoteAddr($previous);
+        }
+    }
+
+    public function testWebhookIpVerificationRefusesRequestsWithoutRemoteAddr(): void
+    {
+        $bot = new Bot(
+            new Config(Updates::TOKEN, secretToken: self::IP_SECRET)->withTelegramIpVerification(),
+            transport: new FakeTransport(),
+        );
+
+        $previous = self::withRemoteAddr('8.8.8.8');
+        unset($_SERVER['REMOTE_ADDR']);
+
+        try {
+            self::assertFalse($bot->handle(Updates::json(Updates::message('/start')), self::IP_SECRET));
+        } finally {
+            self::restoreRemoteAddr($previous);
+        }
+    }
+
+    /**
+     * @return string|null The previous REMOTE_ADDR, or null when there was none
+     */
+    private static function withRemoteAddr(string $ip): ?string
+    {
+        $previous = $_SERVER['REMOTE_ADDR'] ?? null;
+        $_SERVER['REMOTE_ADDR'] = $ip;
+
+        return is_string($previous) ? $previous : null;
+    }
+
+    private static function restoreRemoteAddr(?string $previous): void
+    {
+        if ($previous === null) {
+            unset($_SERVER['REMOTE_ADDR']);
+        } else {
+            $_SERVER['REMOTE_ADDR'] = $previous;
+        }
     }
 
     public function testFutureAuthDateIsRejectedEvenWhenTheAgeCheckIsDisabled(): void

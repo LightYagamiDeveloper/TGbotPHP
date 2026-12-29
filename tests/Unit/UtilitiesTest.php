@@ -286,6 +286,35 @@ final class UtilitiesTest extends TestCase
         self::assertNull(UpdateParser::getUser($poll));
     }
 
+    public function testUpdateParserWidgetQueryOrdering(): void
+    {
+        $widget = UpdateParser::fromArray(['update_id' => 1, 'widget_query' => ['id' => 'w']]);
+        $shared = UpdateParser::fromArray(['update_id' => 2, 'shared_widget_query' => ['id' => 's']]);
+
+        $payload = UpdateParser::getPayload($widget);
+        self::assertNotNull($payload);
+        self::assertSame('w', $payload->id);
+
+        self::assertSame('widget_query', UpdateParser::getType($widget));
+        self::assertSame('shared_widget_query', UpdateParser::getType($shared));
+
+        // When both are present, the one listed first in UPDATE_TYPES wins
+        $both = UpdateParser::fromArray([
+            'update_id' => 3,
+            'widget_query' => ['id' => 'w'],
+            'shared_widget_query' => ['id' => 's'],
+        ]);
+        self::assertSame('widget_query', UpdateParser::getType($both));
+
+        // widget_query comes before shipping_query in the documented order
+        $withShipping = UpdateParser::fromArray([
+            'update_id' => 4,
+            'widget_query' => ['id' => 'w'],
+            'shipping_query' => ['id' => 's'],
+        ]);
+        self::assertSame('widget_query', UpdateParser::getType($withShipping));
+    }
+
     public function testInputFile(): void
     {
         $path = tempnam(sys_get_temp_dir(), 'tgbotphp');

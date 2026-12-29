@@ -521,4 +521,90 @@ final class FullCoverageTest extends TestCase
             rmdir($root);
         }
     }
+
+    public function testGetChatShareThemeBackdropsReturnsAnObject(): void
+    {
+        $transport = new FakeTransport();
+        $client = new ApiClient(new Config(Updates::TOKEN, retry: RetryPolicy::none()), $transport);
+        $backdrops = ['backdrops' => [['name' => 'blue', 'photo' => ['file_id' => 'f']]]];
+        $transport->queueResult($backdrops);
+
+        self::assertSame($backdrops, $client->getChatShareThemeBackdrops());
+        self::assertSame('getChatShareThemeBackdrops', $transport->lastRequest()['method']);
+    }
+
+    public function testGetChatShareThemeBackdropsRejectsAList(): void
+    {
+        $transport = new FakeTransport();
+        $client = new ApiClient(new Config(Updates::TOKEN, retry: RetryPolicy::none()), $transport);
+        $transport->queueResult([['name' => 'blue']]);
+
+        try {
+            $client->getChatShareThemeBackdrops();
+            self::fail('getChatShareThemeBackdrops accepted a list');
+        } catch (ApiException $e) {
+            self::assertStringContainsString('expected an object', $e->getMessage());
+        }
+    }
+
+    public function testStopMessageLiveLocationReturnsTrueForInlineMessages(): void
+    {
+        $transport = new FakeTransport();
+        $client = new ApiClient(new Config(Updates::TOKEN, retry: RetryPolicy::none()), $transport);
+        $transport->queueResult(true);
+
+        $result = $client->stopMessageLiveLocation(null, null, options: ['inline_message_id' => 'im-1']);
+
+        self::assertTrue($result);
+        $fields = $transport->lastRequest()['fields'];
+        self::assertSame('stopMessageLiveLocation', $transport->lastRequest()['method']);
+        self::assertSame('im-1', $fields['inline_message_id']);
+        self::assertArrayNotHasKey('chat_id', $fields);
+        self::assertArrayNotHasKey('message_id', $fields);
+    }
+
+    /**
+     * Every send* method whose chat_id became optional in Bot API 10.5, with
+     * the arguments it needs beyond chat_id.
+     *
+     * @return array<string, array{string, list<mixed>}>
+     */
+    public static function ephemeralSendMethods(): array
+    {
+        return [
+            'sendMessage' => ['sendMessage', [null, 'text']],
+            'sendPhoto' => ['sendPhoto', [null, 'file-id']],
+            'sendAudio' => ['sendAudio', [null, 'file-id']],
+            'sendDocument' => ['sendDocument', [null, 'file-id']],
+            'sendVideo' => ['sendVideo', [null, 'file-id']],
+            'sendAnimation' => ['sendAnimation', [null, 'file-id']],
+            'sendVoice' => ['sendVoice', [null, 'file-id']],
+            'sendVideoNote' => ['sendVideoNote', [null, 'file-id']],
+            'sendLivePhoto' => ['sendLivePhoto', [null, 'file-id', 'file-id']],
+            'sendSticker' => ['sendSticker', [null, 'file-id']],
+            'sendLocation' => ['sendLocation', [null, 1.0, 2.0]],
+            'sendVenue' => ['sendVenue', [null, 1.0, 2.0, 'Venue', 'Address']],
+            'sendContact' => ['sendContact', [null, '+1234567890', 'First']],
+            'sendRichMessage' => ['sendRichMessage', [null, ['type' => 'text']]],
+        ];
+    }
+
+    /**
+     * A null chat_id marks an ephemeral reply: it is dropped from the request.
+     *
+     * @param list<mixed> $arguments
+     */
+    #[DataProvider('ephemeralSendMethods')]
+    public function testSendMethodsWithoutChatIdOmitIt(string $method, array $arguments): void
+    {
+        $transport = new FakeTransport();
+        $client = new ApiClient(new Config(Updates::TOKEN, retry: RetryPolicy::none()), $transport);
+        $transport->queueResult(['message_id' => 1]);
+
+        (new ReflectionMethod($client, $method))->invokeArgs($client, $arguments);
+
+        $request = $transport->lastRequest();
+        self::assertSame($method, $request['method']);
+        self::assertArrayNotHasKey('chat_id', $request['fields']);
+    }
 }

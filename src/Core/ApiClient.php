@@ -65,7 +65,7 @@ class ApiClient
     public const string VERSION = '3.0.0';
 
     /** Bot API version whose methods are all implemented. */
-    public const string BOT_API_VERSION = '10.4';
+    public const string BOT_API_VERSION = '10.5';
 
     /** Validated configuration shared with every method trait. */
     protected readonly Config $config;

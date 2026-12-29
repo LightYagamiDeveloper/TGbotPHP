@@ -11,9 +11,9 @@ conversazioni per costruire bot.
 
 ## Fatto recente
 
-- Copertura della Telegram Bot API 10.4 con 193 metodi e wrapper dedicati,
+- Copertura della Telegram Bot API 10.5 con 194 metodi e wrapper dedicati,
   test di conformità inclusi.
-- Suite PHPUnit con 543 test e 1822 asserzioni, tutti superati (4 test
+- Suite PHPUnit con 599 test e 1997 asserzioni, tutti superati (4 test
   saltati in ambienti senza estensioni opzionali); PHPStan livello 10 con
   `phpstan-strict-rules` e `phpstan-phpunit` a zero errori; `composer audit`
   senza vulnerabilità.

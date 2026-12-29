@@ -96,6 +96,15 @@ final class WindowsPrivateFileGuard implements PrivateFileGuard
     }
 
     #[Override]
+    public function restrictDirectory(string $directory): bool
+    {
+        // The owner-only ACL is the same for files and directories: inherited
+        // entries are removed and the current user is granted full control,
+        // which keeps the directory writable and traversable for its owner.
+        return $this->restrict($directory);
+    }
+
+    #[Override]
     public function makeReadOnly(string $directory): bool
     {
         if (!$this->prepare($directory)) {
@@ -122,24 +131,13 @@ final class WindowsPrivateFileGuard implements PrivateFileGuard
     #[Override]
     public function restoreWritable(string $directory): bool
     {
-        if (!$this->prepare($directory)) {
-            return false;
-        }
-
-        $out = [];
-        $code = 0;
-
-        try {
-            if ($this->windows) {
-                exec('icacls "%TGBOTPHP_ACL_FILE%" /remove:d "%TGBOTPHP_ACL_USER%"', $out, $code);
-            } else {
-                exec('icacls "$TGBOTPHP_ACL_FILE" /remove:d "$TGBOTPHP_ACL_USER"', $out, $code);
-            }
-        } finally {
-            $this->restore();
-        }
-
-        return $code === 0;
+        // /remove:d on its own is not enough: an earlier /deny made icacls
+        // split the owner's allow ACE and subtract the denied rights from it,
+        // and removing the deny never merges them back, so the owner would
+        // stay without write access. Rebuilding the owner ACE (the same
+        // command as restrict()) restores the POSIX 0700 equivalent:
+        // owner-only and writable again.
+        return $this->restrict($directory);
     }
 
     #[Override]

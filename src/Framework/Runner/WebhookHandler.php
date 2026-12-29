@@ -18,9 +18,10 @@ use Throwable;
  * Handles one webhook request.
  *
  * Answers 403 when no secret token is configured (unless
- * allowUnauthenticatedWebhook is set) or the presented secret does not match,
- * 405 for a method other than POST, 413 when the body exceeds the configured
- * limit, and 400 for invalid JSON.
+ * allowUnauthenticatedWebhook is set), the presented secret does not match,
+ * or, with verifyTelegramIp enabled, REMOTE_ADDR is outside Telegram's
+ * published IP ranges; 405 for a method other than POST, 413 when the body
+ * exceeds the configured limit, and 400 for invalid JSON.
  *
  * A handler exception is logged and, by default, still answered with 200:
  * an error status makes Telegram deliver the same update again and again.
@@ -111,6 +112,10 @@ final readonly class WebhookHandler
 
     private function isAuthorized(?string $secretToken): bool
     {
+        if (!$this->isTrustedIp()) {
+            return false;
+        }
+
         $config = $this->bot->getConfig();
         $expected = $config->secretToken;
 
@@ -119,6 +124,24 @@ final readonly class WebhookHandler
         return $expected === false
             ? $config->allowUnauthenticatedWebhook
             : WebhookValidator::validate($expected, $secretToken ?? WebhookValidator::getSecretToken());
+    }
+
+    /**
+     * Whether the request comes from one of Telegram's published IP ranges.
+     *
+     * Only checked when verifyTelegramIp is on. REMOTE_ADDR is the socket peer:
+     * X-Forwarded-For is never consulted, because a client can forge it. A
+     * request without REMOTE_ADDR (CLI, or a server that hides it) fails closed.
+     */
+    private function isTrustedIp(): bool
+    {
+        if (!$this->bot->getConfig()->verifyTelegramIp) {
+            return true;
+        }
+
+        $remote = $_SERVER['REMOTE_ADDR'] ?? null;
+
+        return is_string($remote) && WebhookValidator::isTelegramIp($remote);
     }
 
     private static function readInput(int $limit): string

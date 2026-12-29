@@ -4,6 +4,7 @@
  * Long polling bot: php examples/polling.php
  *
  * No web server needed. Make sure no webhook is set (vendor/bin/tgbot webhook:delete).
+ * Needs TELEGRAM_BOT_TOKEN from @BotFather; see examples/README.md to try it.
  */
 
 declare(strict_types=1);
@@ -20,8 +21,14 @@ use TGbotPHP\Utilities\Keyboard;
 // Optional: TGBOTPHP_DEBUG_LOG=/tmp/bot.log logs every request and response
 $debugLog = Value::env('TGBOTPHP_DEBUG_LOG');
 
+$token = Value::env('TELEGRAM_BOT_TOKEN');
+if ($token === null) {
+    fwrite(STDERR, "TELEGRAM_BOT_TOKEN is not set. Create a bot with @BotFather (/newbot) and export the token.\n");
+    exit(1);
+}
+
 $bot = new Bot(new Config(
-    token: Value::env('TELEGRAM_BOT_TOKEN') ?? '',
+    token: $token,
     debug: $debugLog ?? false,
 ));
 

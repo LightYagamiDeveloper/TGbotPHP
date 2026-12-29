@@ -3,6 +3,9 @@
 /**
  * Webhook bot
  *
+ * Needs TELEGRAM_BOT_TOKEN from @BotFather (see examples/README.md) and a
+ * public HTTPS URL.
+ *
  * 1. Generate a secret: export TELEGRAM_SECRET_TOKEN=$(openssl rand -hex 32)
  * 2. Serve this file over HTTPS (e.g. https://example.com/webhook.php)
  * 3. Register the same secret:
@@ -10,7 +13,7 @@
  *    --secret="$TELEGRAM_SECRET_TOKEN"
  *
  * handle() answers 403 when TELEGRAM_SECRET_TOKEN is missing or the request
- * header does not match it. The secret is 1-256 characters: A-Z a-z 0-9 _ -
+ * header does not match it. The secret is 16-256 characters: A-Z a-z 0-9 _ -
  */
 
 declare(strict_types=1);
@@ -25,6 +28,13 @@ use TGbotPHP\Support\Value;
 use TGbotPHP\Utilities\Formatter;
 use TGbotPHP\Utilities\Keyboard;
 
+$token = Value::env('TELEGRAM_BOT_TOKEN');
+if ($token === null) {
+    throw new UnexpectedValueException(
+        'Set TELEGRAM_BOT_TOKEN before serving this webhook. Create a bot with @BotFather (/newbot).',
+    );
+}
+
 $secret = Value::env('TELEGRAM_SECRET_TOKEN');
 if ($secret === null) {
     throw new UnexpectedValueException(
@@ -33,7 +43,7 @@ if ($secret === null) {
 }
 
 $config = new Config(
-    token: Value::env('TELEGRAM_BOT_TOKEN') ?? '',
+    token: $token,
     secretToken: $secret,
 );
 

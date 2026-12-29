@@ -207,6 +207,24 @@ trait CustomCommandMethods
         ]);
     }
 
+    /**
+     * Change the settings of the bot. Settings that aren't given stay unchanged.
+     *
+     * @param array<string, mixed> $options supports_inline_queries,
+     *     inline_query_placeholder, needs_inline_query_location,
+     *     inline_feedback_share_denominator, can_join_groups,
+     *     can_read_all_group_messages, can_connect_to_business, can_manage_bots,
+     *     supports_guest_queries, supports_join_request_queries, has_topics_enabled,
+     *     allows_users_to_create_topics, has_topic_sidebar,
+     *     can_communicate_with_bots, callback_query_mode
+     *
+     * @see https://core.telegram.org/bots/api#setmysettings
+     */
+    public function setMySettings(array $options = []): bool
+    {
+        return $this->apiCallBool('setMySettings', [], $options);
+    }
+
     /** Telegram only accepts lowercase command names, without the slash. */
     private static function commandName(string $command): string
     {

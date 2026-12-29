@@ -67,10 +67,18 @@ final class ConsoleTest extends TestCase
 
     public function testBotInfo(): void
     {
-        $this->transport->queueResult(['id' => 1, 'is_bot' => true, 'first_name' => 'Test', 'username' => 'test_bot']);
+        $this->transport->queueResult([
+            'id' => 1,
+            'is_bot' => true,
+            'first_name' => 'Test',
+            'username' => 'test_bot',
+            'has_topic_sidebar' => true,
+        ]);
 
         self::assertSame(0, $this->console->run(['tgbot', 'bot:info', '--token=' . Updates::TOKEN]));
         self::assertStringContainsString('@test_bot', $this->readOutput());
+        self::assertStringContainsString('Topics sidebar in private chats: Yes', $this->readOutput());
+        self::assertStringContainsString('Requests inline query location: No', $this->readOutput());
     }
 
     public function testSetWebhookWithSecret(): void
@@ -232,12 +240,12 @@ final class ConsoleTest extends TestCase
     public function testSetWebhookReadsTheSecretFromTheEnvironment(): void
     {
         $previous = getenv('TELEGRAM_SECRET_TOKEN');
-        putenv('TELEGRAM_SECRET_TOKEN=from-env-secret');
+        putenv('TELEGRAM_SECRET_TOKEN=from-env-secret-value');
         $this->transport->queueResult(true);
 
         try {
             self::assertSame(0, $this->runWithToken('webhook:set', '--url=https://example.com/hook'));
-            self::assertSame('from-env-secret', $this->transport->lastRequest()['fields']['secret_token']);
+            self::assertSame('from-env-secret-value', $this->transport->lastRequest()['fields']['secret_token']);
         } finally {
             putenv($previous === false ? 'TELEGRAM_SECRET_TOKEN' : 'TELEGRAM_SECRET_TOKEN=' . $previous);
         }
@@ -246,10 +254,53 @@ final class ConsoleTest extends TestCase
     public function testErrorOutputIsRedactedAndSingleLine(): void
     {
         $this->transport->queueError(400, "bad\nline 123456:ABCDEFGHIJ");
+        $previous = getenv('TELEGRAM_BOT_TOKEN');
+        putenv('TELEGRAM_BOT_TOKEN=' . Updates::TOKEN);
 
-        self::assertSame(1, $this->console->run(['tgbot', 'bot:info', '--token=' . Updates::TOKEN]));
+        try {
+            // The environment token emits no --token warning: the error stays the only line.
+            self::assertSame(1, $this->console->run(['tgbot', 'bot:info']));
+            $errors = $this->readErrors();
+            self::assertStringContainsString('bad\nline <redacted>', $errors);
+            self::assertSame(1, substr_count($errors, "\n"));
+        } finally {
+            putenv($previous === false ? 'TELEGRAM_BOT_TOKEN' : 'TELEGRAM_BOT_TOKEN=' . $previous);
+        }
+    }
+
+    public function testSecretFlagsWarnAboutEnvironmentVariables(): void
+    {
+        $this->transport->queueResult(['id' => 1, 'is_bot' => true, 'first_name' => 'W', 'username' => 'warn_bot']);
+
+        self::assertSame(0, $this->console->run(['tgbot', 'bot:info', '--token=' . Updates::TOKEN]));
         $errors = $this->readErrors();
-        self::assertStringContainsString('bad\nline <redacted>', $errors);
-        self::assertSame(1, substr_count($errors, "\n"));
+        self::assertStringContainsString('--token puts the bot token on the command line', $errors);
+        self::assertStringContainsString('TELEGRAM_BOT_TOKEN', $errors);
+
+        $this->transport->queueResult(true);
+        self::assertSame(0, $this->console->run([
+            'tgbot',
+            'webhook:set',
+            '--token=' . Updates::TOKEN,
+            '--url=https://example.com/hook',
+            '--secret=webhook-secret-value',
+        ]));
+        $errors = $this->readErrors();
+        self::assertStringContainsString('--secret puts the webhook secret on the command line', $errors);
+        self::assertStringContainsString('TELEGRAM_SECRET_TOKEN', $errors);
+    }
+
+    public function testTheEnvironmentTokenDoesNotWarn(): void
+    {
+        $previous = getenv('TELEGRAM_BOT_TOKEN');
+        putenv('TELEGRAM_BOT_TOKEN=' . Updates::TOKEN);
+        $this->transport->queueResult(['id' => 1, 'is_bot' => true, 'first_name' => 'E', 'username' => 'e_bot']);
+
+        try {
+            self::assertSame(0, $this->console->run(['tgbot', 'bot:info']));
+            self::assertSame('', $this->readErrors());
+        } finally {
+            putenv($previous === false ? 'TELEGRAM_BOT_TOKEN' : 'TELEGRAM_BOT_TOKEN=' . $previous);
+        }
     }
 }
