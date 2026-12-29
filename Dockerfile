@@ -1,8 +1,8 @@
 # syntax=docker/dockerfile:1
 
 # Base images pinned by digest (tag resolved 2026-11-21 from Docker Hub):
-# php:8.6-cli    -> sha256:9bc69093cdff73d2dcf12bc34f4c308b8496a27dc3e6a4d0c332877289c6bf13
-# composer:2     -> sha256:50ea4d33fdcde1adb0f045547295faa1548b33872e5f789dae5b02ce2fb5de93
+# php:8.6-cli    -> sha256:a0db6ef9e38b73a8f87ea30c1797bbb7425f4213488c98d43a25d989916b0a50
+# composer:2     -> sha256:e9b7acaf51666397cca0df2e570b7e1bf01a3bb8154737244025b6e215baaa0e
 # Refresh both together with `docker buildx imagetools inspect <image>:<tag>`.
 
 # Build stage: compilers, git/unzip and composer live here only.
@@ -16,7 +16,7 @@ RUN apt-get update \
     && docker-php-ext-install pcntl \
     && rm -rf /var/lib/apt/lists/*
 
-COPY --from=composer:2@sha256:50ea4d33fdcde1adb0f045547295faa1548b33872e5f789dae5b02ce2fb5de93 /usr/bin/composer /usr/local/bin/composer
+COPY --from=composer:2@sha256:e9b7acaf51666397cca0df2e570b7e1bf01a3bb8154737244025b6e215baaa0e /usr/bin/composer /usr/local/bin/composer
 
 COPY composer.json composer.lock ./
 RUN --mount=type=cache,target=/root/.cache/composer \
