@@ -157,6 +157,12 @@ EOF);
 
         $secret = $this->getOption($argv, 'secret');
 
+        if ($secret !== null && $secret !== '') {
+            $this->warn('--secret puts the webhook secret on the command line, where shell '
+                . 'history and the process list can read it; prefer the TELEGRAM_SECRET_TOKEN '
+                . 'environment variable');
+        }
+
         if ($secret === null || $secret === '') {
             $secret = getenv('TELEGRAM_SECRET_TOKEN');
             $secret = is_string($secret) && $secret !== '' ? $secret : null;
@@ -212,7 +218,7 @@ EOF);
     }
 
     /**
-     * @param array<string, mixed> $meInfo User object returned by getMe
+     * @param array<string, mixed> $meInfo BotFullInfo object returned by getMe
      * @return array<string, bool> Human readable label => enabled
      */
     private static function privilegeFlags(array $meInfo): array
@@ -221,6 +227,8 @@ EOF);
             'Can join groups' => ($meInfo['can_join_groups'] ?? false) === true,
             'Reads all group messages' => ($meInfo['can_read_all_group_messages'] ?? false) === true,
             'Supports inline queries' => ($meInfo['supports_inline_queries'] ?? false) === true,
+            'Topics sidebar in private chats' => ($meInfo['has_topic_sidebar'] ?? false) === true,
+            'Requests inline query location' => ($meInfo['needs_inline_query_location'] ?? false) === true,
         ];
     }
 
@@ -274,10 +282,17 @@ EOF);
      */
     private function bot(array $argv): Bot
     {
-        $token = $this->getOption($argv, 'token') ?? Value::env('TELEGRAM_BOT_TOKEN');
+        $cliToken = $this->getOption($argv, 'token');
+        $token = $cliToken ?? Value::env('TELEGRAM_BOT_TOKEN');
 
         if ($token === null || $token === '') {
             throw new InvalidArgumentException('--token or TELEGRAM_BOT_TOKEN is required');
+        }
+
+        if ($cliToken !== null && $cliToken !== '') {
+            $this->warn('--token puts the bot token on the command line, where shell history '
+                . 'and the process list can read it; prefer the TELEGRAM_BOT_TOKEN '
+                . 'environment variable');
         }
 
         return ($this->botFactory)($token);
@@ -315,5 +330,11 @@ EOF);
     {
         $redacted = 'Error: ' . str_replace(["\r", "\n"], ['\\r', '\\n'], LogRedactor::text($message)) . PHP_EOL;
         fwrite($this->errors, $redacted);
+    }
+
+    /** A short advisory on stderr: never part of the command output, never fatal. */
+    private function warn(string $message): void
+    {
+        fwrite($this->errors, str_replace(["\r", "\n"], ['\\r', '\\n'], LogRedactor::text($message)) . PHP_EOL);
     }
 }

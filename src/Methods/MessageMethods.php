@@ -30,7 +30,7 @@ trait MessageMethods
      * @see https://core.telegram.org/bots/api#sendmessage
      */
     public function sendMessage(
-        int|string $chatId,
+        int|string|null $chatId,
         string $text,
         ?string $parseMode = 'HTML',
         array|JsonSerializable|null $replyMarkup = null,
@@ -154,7 +154,7 @@ trait MessageMethods
      * @see https://core.telegram.org/bots/api#sendphoto
      */
     public function sendPhoto(
-        int|string $chatId,
+        int|string|null $chatId,
         string|InputFile $photo,
         ?string $caption = null,
         ?string $parseMode = 'HTML',
@@ -180,7 +180,7 @@ trait MessageMethods
      * @see https://core.telegram.org/bots/api#sendaudio
      */
     public function sendAudio(
-        int|string $chatId,
+        int|string|null $chatId,
         string|InputFile $audio,
         ?string $caption = null,
         ?int $duration = null,
@@ -208,7 +208,7 @@ trait MessageMethods
      * @see https://core.telegram.org/bots/api#senddocument
      */
     public function sendDocument(
-        int|string $chatId,
+        int|string|null $chatId,
         string|InputFile $document,
         ?string $caption = null,
         ?string $parseMode = 'HTML',
@@ -233,7 +233,7 @@ trait MessageMethods
      * @see https://core.telegram.org/bots/api#sendvideo
      */
     public function sendVideo(
-        int|string $chatId,
+        int|string|null $chatId,
         string|InputFile $video,
         ?string $caption = null,
         ?string $parseMode = 'HTML',
@@ -252,6 +252,9 @@ trait MessageMethods
     /**
      * Edit the text of a message.
      *
+     * Omit `$text` to change only the message markup; pass `rich_message` in
+     * `$options` to edit a rich message.
+     *
      * Pass `$chatId = null`, `$messageId = null` and `['inline_message_id' => ...]`
      * in `$options` to edit an inline message.
      *
@@ -267,7 +270,7 @@ trait MessageMethods
     public function editMessageText(
         int|string|null $chatId,
         ?int $messageId,
-        string $text,
+        ?string $text = null,
         ?string $parseMode = 'HTML',
         array|JsonSerializable|null $replyMarkup = null,
         array $options = [],
@@ -276,7 +279,7 @@ trait MessageMethods
             'chat_id' => $chatId,
             'message_id' => $messageId,
             'text' => $text,
-            'parse_mode' => $parseMode,
+            'parse_mode' => $text !== null ? $parseMode : null,
             'reply_markup' => $replyMarkup,
         ], $options);
     }
@@ -541,7 +544,7 @@ trait MessageMethods
      * @see https://core.telegram.org/bots/api#sendrichmessage
      */
     public function sendRichMessage(
-        int|string $chatId,
+        int|string|null $chatId,
         array $richMessage,
         array|JsonSerializable|null $replyMarkup = null,
         array $options = [],

@@ -1,5 +1,5 @@
 {
-    "version": "10.4",
+    "version": "10.5",
     "updates": {
         "message": "Message",
         "edited_message": "Message",
@@ -15,6 +15,8 @@
         "inline_query": "InlineQuery",
         "chosen_inline_result": "ChosenInlineResult",
         "callback_query": "CallbackQuery",
+        "widget_query": "WidgetQuery",
+        "shared_widget_query": "SharedWidgetQuery",
         "shipping_query": "ShippingQuery",
         "pre_checkout_query": "PreCheckoutQuery",
         "purchased_paid_media": "PaidMediaPurchased",
@@ -27,9 +29,7 @@
         "removed_chat_boost": "ChatBoostRemoved",
         "managed_bot": "ManagedBotUpdated",
         "subscription": "BotSubscriptionUpdated",
-        "stopped_message_generation": "MessageGenerationStopped",
-        "widget_query": "WidgetQuery",
-        "shared_widget_query": "SharedWidgetQuery"
+        "stopped_message_generation": "MessageGenerationStopped"
     },
     "methods": {
         "addStickerToSet": {
@@ -1587,7 +1587,7 @@
             }
         },
         "getChatShareThemeBackdrops": {
-            "returns": "list",
+            "returns": "object",
             "parameters": {}
         },
         "getCustomEmojiStickers": {
@@ -2298,7 +2298,7 @@
                 },
                 "chat_id": {
                     "type": "Integer or String",
-                    "required": true
+                    "required": false
                 },
                 "message_thread_id": {
                     "type": "Integer",
@@ -2391,7 +2391,7 @@
                 },
                 "chat_id": {
                     "type": "Integer or String",
-                    "required": true
+                    "required": false
                 },
                 "message_thread_id": {
                     "type": "Integer",
@@ -2547,7 +2547,7 @@
                 },
                 "chat_id": {
                     "type": "Integer or String",
-                    "required": true
+                    "required": false
                 },
                 "message_thread_id": {
                     "type": "Integer",
@@ -2669,7 +2669,7 @@
                 },
                 "chat_id": {
                     "type": "Integer or String",
-                    "required": true
+                    "required": false
                 },
                 "message_thread_id": {
                     "type": "Integer",
@@ -2953,7 +2953,7 @@
                 },
                 "chat_id": {
                     "type": "Integer or String",
-                    "required": true
+                    "required": false
                 },
                 "message_thread_id": {
                     "type": "Integer",
@@ -3034,7 +3034,7 @@
                 },
                 "chat_id": {
                     "type": "Integer or String",
-                    "required": true
+                    "required": false
                 },
                 "message_thread_id": {
                     "type": "Integer",
@@ -3156,7 +3156,7 @@
                 },
                 "chat_id": {
                     "type": "Integer or String",
-                    "required": true
+                    "required": false
                 },
                 "message_thread_id": {
                     "type": "Integer",
@@ -3335,7 +3335,7 @@
                 },
                 "chat_id": {
                     "type": "Integer or String",
-                    "required": true
+                    "required": false
                 },
                 "message_thread_id": {
                     "type": "Integer",
@@ -3553,7 +3553,7 @@
                 },
                 "chat_id": {
                     "type": "Integer or String",
-                    "required": true
+                    "required": false
                 },
                 "message_thread_id": {
                     "type": "Integer",
@@ -3637,13 +3637,13 @@
                     "type": "Integer or String",
                     "required": true
                 },
-                "widget_id": {
-                    "type": "String",
-                    "required": true
-                },
                 "message_thread_id": {
                     "type": "Integer",
                     "required": false
+                },
+                "widget_id": {
+                    "type": "String",
+                    "required": true
                 },
                 "chat_data": {
                     "type": "String",
@@ -3681,10 +3681,6 @@
                     "type": "String",
                     "required": false
                 },
-                "suggested_post_parameters": {
-                    "type": "SuggestedPostParameters",
-                    "required": false
-                },
                 "reply_parameters": {
                     "type": "ReplyParameters",
                     "required": false
@@ -3704,7 +3700,7 @@
                 },
                 "chat_id": {
                     "type": "Integer or String",
-                    "required": true
+                    "required": false
                 },
                 "message_thread_id": {
                     "type": "Integer",
@@ -3765,7 +3761,7 @@
                 },
                 "chat_id": {
                     "type": "Integer or String",
-                    "required": true
+                    "required": false
                 },
                 "message_thread_id": {
                     "type": "Integer",
@@ -3850,7 +3846,7 @@
                 },
                 "chat_id": {
                     "type": "Integer or String",
-                    "required": true
+                    "required": false
                 },
                 "message_thread_id": {
                     "type": "Integer",
@@ -3955,7 +3951,7 @@
                 },
                 "chat_id": {
                     "type": "Integer or String",
-                    "required": true
+                    "required": false
                 },
                 "message_thread_id": {
                     "type": "Integer",
@@ -4024,7 +4020,7 @@
                 },
                 "chat_id": {
                     "type": "Integer or String",
-                    "required": true
+                    "required": false
                 },
                 "message_thread_id": {
                     "type": "Integer",
@@ -4091,13 +4087,13 @@
         "sendWidget": {
             "returns": "object",
             "parameters": {
-                "business_connection_id": {
-                    "type": "String",
-                    "required": false
-                },
                 "chat_id": {
                     "type": "Integer or String",
                     "required": true
+                },
+                "message_thread_id": {
+                    "type": "Integer",
+                    "required": false
                 },
                 "html": {
                     "type": "String",
@@ -4111,15 +4107,11 @@
                     "type": "Integer",
                     "required": false
                 },
-                "is_shared": {
-                    "type": "Boolean",
-                    "required": false
-                },
-                "chat_data": {
+                "public_data": {
                     "type": "String",
                     "required": false
                 },
-                "public_data": {
+                "chat_data": {
                     "type": "String",
                     "required": false
                 },
@@ -4139,6 +4131,14 @@
                     "type": "Boolean",
                     "required": false
                 },
+                "allow_queries": {
+                    "type": "Boolean",
+                    "required": false
+                },
+                "is_shared": {
+                    "type": "Boolean",
+                    "required": false
+                },
                 "disable_notification": {
                     "type": "Boolean",
                     "required": false
@@ -4153,10 +4153,6 @@
                 },
                 "message_effect_id": {
                     "type": "String",
-                    "required": false
-                },
-                "suggested_post_parameters": {
-                    "type": "SuggestedPostParameters",
                     "required": false
                 },
                 "reply_parameters": {
@@ -4508,6 +4504,71 @@
                 "photo": {
                     "type": "InputProfilePhoto",
                     "required": true
+                }
+            }
+        },
+        "setMySettings": {
+            "returns": "bool",
+            "parameters": {
+                "supports_inline_queries": {
+                    "type": "Boolean",
+                    "required": false
+                },
+                "inline_query_placeholder": {
+                    "type": "String",
+                    "required": false
+                },
+                "needs_inline_query_location": {
+                    "type": "Boolean",
+                    "required": false
+                },
+                "inline_feedback_share_denominator": {
+                    "type": "Integer",
+                    "required": false
+                },
+                "can_join_groups": {
+                    "type": "Boolean",
+                    "required": false
+                },
+                "can_read_all_group_messages": {
+                    "type": "Boolean",
+                    "required": false
+                },
+                "can_connect_to_business": {
+                    "type": "Boolean",
+                    "required": false
+                },
+                "can_manage_bots": {
+                    "type": "Boolean",
+                    "required": false
+                },
+                "supports_guest_queries": {
+                    "type": "Boolean",
+                    "required": false
+                },
+                "supports_join_request_queries": {
+                    "type": "Boolean",
+                    "required": false
+                },
+                "has_topics_enabled": {
+                    "type": "Boolean",
+                    "required": false
+                },
+                "allows_users_to_create_topics": {
+                    "type": "Boolean",
+                    "required": false
+                },
+                "has_topic_sidebar": {
+                    "type": "Boolean",
+                    "required": false
+                },
+                "can_communicate_with_bots": {
+                    "type": "Boolean",
+                    "required": false
+                },
+                "callback_query_mode": {
+                    "type": "String",
+                    "required": false
                 }
             }
         },
@@ -4888,6 +4949,14 @@
                 "custom_description": {
                     "type": "String",
                     "required": false
+                },
+                "custom_description_parse_mode": {
+                    "type": "String",
+                    "required": false
+                },
+                "custom_description_entities": {
+                    "type": "Array of MessageEntity",
+                    "required": false
                 }
             }
         },
@@ -4900,6 +4969,14 @@
                 },
                 "custom_description": {
                     "type": "String",
+                    "required": false
+                },
+                "custom_description_parse_mode": {
+                    "type": "String",
+                    "required": false
+                },
+                "custom_description_entities": {
+                    "type": "Array of MessageEntity",
                     "required": false
                 }
             }

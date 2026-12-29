@@ -26,7 +26,7 @@ trait MediaMethods
      * @see https://core.telegram.org/bots/api#sendanimation
      */
     public function sendAnimation(
-        int|string $chatId,
+        int|string|null $chatId,
         string|InputFile $animation,
         ?string $caption = null,
         ?string $parseMode = 'HTML',
@@ -52,7 +52,7 @@ trait MediaMethods
      * @see https://core.telegram.org/bots/api#sendvoice
      */
     public function sendVoice(
-        int|string $chatId,
+        int|string|null $chatId,
         string|InputFile $voice,
         ?string $caption = null,
         ?int $duration = null,
@@ -80,7 +80,7 @@ trait MediaMethods
      * @see https://core.telegram.org/bots/api#sendvideonote
      */
     public function sendVideoNote(
-        int|string $chatId,
+        int|string|null $chatId,
         string|InputFile $videoNote,
         ?int $duration = null,
         ?int $length = null,
@@ -132,7 +132,7 @@ trait MediaMethods
      * @see https://core.telegram.org/bots/api#sendlivephoto
      */
     public function sendLivePhoto(
-        int|string $chatId,
+        int|string|null $chatId,
         InputFile|string $livePhoto,
         InputFile|string $photo,
         ?string $caption = null,

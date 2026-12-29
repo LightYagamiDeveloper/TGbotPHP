@@ -11,10 +11,15 @@ page](https://github.com/LightYagami28/TGbotPHP/releases).
 
 ## Unreleased
 
-- **Telegram Bot API 10.4**: 193 methods and 29 update types, including HTML
+- **Telegram Bot API 10.5**: 194 methods and 29 update types, including HTML
   Widgets (`sendWidget`, `answerWidgetQuery`, `editMessageWidgetData`,
   `editSharedWidgetData`) and new business account gifts and chat share backdrop
-  methods.
+  methods. Added `setMySettings()` for the bot settings.
+- **10.5 changes**: the `chat_id` of the `send*` methods accepts `null` for
+  ephemeral replies (`ephemeral_message_parameters`);
+  `stopMessageLiveLocation()` returns the edited message or `true`;
+  `getChatShareThemeBackdrops()` returns an object with a `backdrops` list;
+  `getMe()` returns `BotFullInfo`.
 - **Hardening**: CRLF log sanitization in webhook and long polling runners
   (`LogRedactor::safeExceptionMessage`); Windows NTFS path resolution and
   permission compatibility fixes.

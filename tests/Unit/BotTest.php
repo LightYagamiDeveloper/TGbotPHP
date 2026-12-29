@@ -567,17 +567,17 @@ final class BotTest extends TestCase
     public function testConfiguredSecretIsRequiredEvenWhenUnauthenticatedRequestsAreAllowed(): void
     {
         $bot = new Bot(
-            new Config(Updates::TOKEN, secretToken: 'top-secret')->withUnauthenticatedWebhook(true),
+            new Config(Updates::TOKEN, secretToken: 'top-secret-value')->withUnauthenticatedWebhook(true),
             transport: $this->transport,
         );
 
         self::assertFalse($bot->handle(Updates::json(Updates::message('/start')), null));
-        self::assertTrue($bot->handle(Updates::json(Updates::message('/start')), 'top-secret'));
+        self::assertTrue($bot->handle(Updates::json(Updates::message('/start')), 'top-secret-value'));
     }
 
     public function testHandleValidatesSecretToken(): void
     {
-        $bot = new Bot(new Config(Updates::TOKEN, secretToken: 'top-secret'), transport: $this->transport);
+        $bot = new Bot(new Config(Updates::TOKEN, secretToken: 'top-secret-value'), transport: $this->transport);
         $calls = 0;
         $bot->command('start', function () use (&$calls): void {
             $calls++;
@@ -586,7 +586,7 @@ final class BotTest extends TestCase
 
         self::assertFalse($bot->handle($body, null));
         self::assertFalse($bot->handle($body, 'wrong'));
-        self::assertTrue($bot->handle($body, 'top-secret'));
+        self::assertTrue($bot->handle($body, 'top-secret-value'));
         self::assertSame(1, $calls);
     }
 
@@ -833,10 +833,10 @@ final class BotTest extends TestCase
 
     public function testHandleReadsTheSecretFromTheRequest(): void
     {
-        $bot = new Bot(new Config(Updates::TOKEN, secretToken: 'top-secret'), transport: $this->transport);
+        $bot = new Bot(new Config(Updates::TOKEN, secretToken: 'top-secret-value'), transport: $this->transport);
         $body = Updates::json(Updates::message('/start'));
 
-        $_SERVER['HTTP_X_TELEGRAM_BOT_API_SECRET_TOKEN'] = 'top-secret';
+        $_SERVER['HTTP_X_TELEGRAM_BOT_API_SECRET_TOKEN'] = 'top-secret-value';
         try {
             self::assertTrue($bot->handle($body));
             $_SERVER['HTTP_X_TELEGRAM_BOT_API_SECRET_TOKEN'] = 'wrong';

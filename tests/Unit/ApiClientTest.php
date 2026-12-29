@@ -134,7 +134,15 @@ final class ApiClientTest extends TestCase
         self::assertFalse(Config::isValidToken('1:abcdefg'), 'Shorter than 10 characters');
         self::assertTrue(Config::isValidToken('1:abcdefgh'), 'Exactly 10 characters');
 
-        foreach (['bad secret!', "secret\n", '!!!' . str_repeat('a', 10), str_repeat('a', 257)] as $secret) {
+        foreach (
+            [
+                'bad secret!',
+                "secret\n",
+                '!!!' . str_repeat('a', 10),
+                str_repeat('a', 15),
+                str_repeat('a', 257),
+            ] as $secret
+        ) {
             try {
                 new Config(Updates::TOKEN, secretToken: $secret);
                 self::fail('Accepted secret token: ' . json_encode($secret));
@@ -147,6 +155,10 @@ final class ApiClientTest extends TestCase
             'a',
             256,
         ))->secretToken);
+        self::assertSame(str_repeat('a', 16), new Config(Updates::TOKEN, secretToken: str_repeat(
+            'a',
+            16,
+        ))->secretToken, 'Exactly 16 characters');
     }
 
     public function testConfigDefaults(): void
@@ -388,6 +400,49 @@ final class ApiClientTest extends TestCase
         self::assertSame('{"type":"all_private_chats"}', $fields['scope']);
     }
 
+    public function testSetMySettingsSendsTheGivenSettings(): void
+    {
+        $this->transport->queueResult(true);
+
+        self::assertTrue($this->client->setMySettings([
+            'can_join_groups' => false,
+            'callback_query_mode' => 'inline_message_id',
+            'has_topic_sidebar' => true,
+        ]));
+
+        $request = $this->transport->lastRequest();
+        self::assertSame('setMySettings', $request['method']);
+        self::assertSame('false', $request['fields']['can_join_groups']);
+        self::assertSame('inline_message_id', $request['fields']['callback_query_mode']);
+        self::assertSame('true', $request['fields']['has_topic_sidebar']);
+    }
+
+    public function testStopMessageLiveLocationReturnsTheEditedMessage(): void
+    {
+        $this->transport->queueResult(['message_id' => 7, 'chat' => ['id' => 42]]);
+
+        $result = $this->client->stopMessageLiveLocation(42, 7);
+
+        self::assertIsArray($result);
+        self::assertSame(7, $result['message_id']);
+        self::assertSame('stopMessageLiveLocation', $this->transport->lastRequest()['method']);
+    }
+
+    public function testChatIdMayBeOmittedForAnEphemeralReply(): void
+    {
+        $this->transport->queueResult(['message_id' => 1]);
+
+        $this->client->sendMessage(
+            null,
+            'Only this user sees it',
+            options: ['ephemeral_message_parameters' => ['callback_query_id' => 'abc']],
+        );
+
+        $fields = $this->transport->lastRequest()['fields'];
+        self::assertArrayNotHasKey('chat_id', $fields);
+        self::assertSame('{"callback_query_id":"abc"}', $fields['ephemeral_message_parameters']);
+    }
+
     public function testReactionShortcut(): void
     {
         $this->client->setMessageReaction(1, 2, ['👍']);
@@ -434,6 +489,10 @@ final class ApiClientTest extends TestCase
             self::assertSame($destination, $this->client->downloadFile('f', $destination));
             self::assertSame('pdf-data', file_get_contents($destination));
             self::assertSame([$destination], glob($destination . '*'));
+            self::assertTrue(
+                PlatformGuard::current()->isRestricted($destination),
+                'Downloaded file must be owner-only on ' . PlatformGuard::current()->describe(),
+            );
         } finally {
             @unlink($destination);
         }

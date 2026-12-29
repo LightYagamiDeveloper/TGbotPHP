@@ -62,7 +62,8 @@ Telegram's parameter names:
 | `sendLocation`, `editMessageLiveLocation` | `horizontal_accuracy`, `live_period`, `heading`, `proximity_alert_radius` |
 | `sendVenue` | `foursquare_*`, `google_place_*` |
 | `sendPoll` | everything except `type`; the answers argument is named `$answers` |
-| `sendAnimation`, `sendVideo` | `duration`, `width`, `height`, `thumbnail`, `supports_streaming` |
+| `sendAnimation`, `sendVideo` | `duration`, `width`, `height`, `thumbnail` |
+| `sendVideo` | `supports_streaming` |
 | `sendInvoice` | `provider_token`, `max_tip_amount`, `suggested_tip_amounts` |
 | `answerInlineQuery` | `button` replaces `switchPmText` and `switchPmParameter` |
 

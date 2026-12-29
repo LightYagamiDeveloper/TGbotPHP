@@ -22,7 +22,7 @@ final class BotBuilderTest extends TestCase
 
         $config = new BotBuilder(Updates::TOKEN)
             ->withDebug('/var/log/bot.log')
-            ->withSecretToken('webhook-secret')
+            ->withSecretToken('webhook-secret-token')
             ->allowUnauthenticatedWebhook()
             ->withApiServer('https://127.0.0.1:8081')
             ->withTimeout(60)
@@ -32,7 +32,7 @@ final class BotBuilderTest extends TestCase
 
         self::assertSame(Updates::TOKEN, $config->token);
         self::assertSame('/var/log/bot.log', $config->debugFile);
-        self::assertSame('webhook-secret', $config->secretToken);
+        self::assertSame('webhook-secret-token', $config->secretToken);
         self::assertTrue($config->allowUnauthenticatedWebhook);
         self::assertFalse((new BotBuilder(Updates::TOKEN))->build()->getConfig()->allowUnauthenticatedWebhook);
         self::assertSame('https://127.0.0.1:8081', $config->apiBaseUrl);

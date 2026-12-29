@@ -10,6 +10,7 @@ use TGbotPHP\Core\ApiClient;
 use TGbotPHP\Exceptions\NetworkException;
 use TGbotPHP\Security\LogRedactor;
 use TGbotPHP\Support\GuardedCall;
+use TGbotPHP\Support\Platform\PlatformGuard;
 
 /**
  * cURL based HTTP transport.
@@ -89,16 +90,29 @@ final class CurlTransport implements TransportInterface
     /**
      * Stream a GET response to a file, leaving partial files behind on failure.
      *
+     * The destination is created owner-only (POSIX 0600 / Windows NTFS ACL),
+     * like the cache and log files: downloads can hold private data.
+     *
      * @throws NetworkException When the destination cannot be opened or the request fails
      */
     #[\Override]
     public function download(string $url, string $destination, int $timeout): int
     {
-        $file = GuardedCall::run(static fn() => fopen($destination, 'wb'));
+        $umask = umask(0077);
+
+        try {
+            $file = GuardedCall::run(static fn() => fopen($destination, 'wb'));
+        } finally {
+            umask($umask);
+        }
 
         if (!is_resource($file)) {
             throw new NetworkException("Unable to open $destination for writing");
         }
+
+        // Best effort, like PrivateFile::create(): a destination that already
+        // existed keeps whatever ACL it had until this succeeds.
+        PlatformGuard::current()->restrict($destination);
 
         try {
             $curl = $this->prepare($url, [

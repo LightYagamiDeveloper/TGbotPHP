@@ -9,6 +9,7 @@ use PHPUnit\Framework\TestCase;
 use TGbotPHP\Core\ApiClient;
 use TGbotPHP\Exceptions\NetworkException;
 use TGbotPHP\Http\CurlTransport;
+use TGbotPHP\Support\Platform\PlatformGuard;
 use TGbotPHP\Support\Value;
 use TGbotPHP\Tests\Support\RuntimeControls;
 
@@ -115,6 +116,25 @@ final class CurlTransportTest extends TestCase
         try {
             self::assertSame(200, new CurlTransport()->download(self::$baseUrl . '/file', $destination, 5));
             self::assertSame(1_000_000, filesize($destination));
+        } finally {
+            unlink($destination);
+        }
+    }
+
+    public function testDownloadRestrictsTheDestination(): void
+    {
+        $destination = tempnam(sys_get_temp_dir(), 'tgbotphp');
+        self::assertIsString($destination);
+        chmod($destination, 0666);
+
+        try {
+            self::assertSame(200, new CurlTransport()->download(self::$baseUrl . '/file', $destination, 5));
+
+            $guard = PlatformGuard::current();
+            self::assertTrue(
+                $guard->isRestricted($destination),
+                'Downloaded file must be owner-only on ' . $guard->describe(),
+            );
         } finally {
             unlink($destination);
         }

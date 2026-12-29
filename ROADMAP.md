@@ -8,8 +8,8 @@ tags: [roadmap]
 Libreria PHP per la Telegram Bot API, con routing, middleware e conversazioni per costruire bot.
 
 ## Fatto recente
-- Copertura della Telegram Bot API 10.4 con 193 metodi e wrapper dedicati, test di conformità inclusi.
-- Suite PHPUnit con 543 test e 1822 asserzioni, tutti superati (4 test saltati in ambienti senza estensioni opzionali); PHPStan livello 10 con `phpstan-strict-rules` e `phpstan-phpunit` a zero errori; `composer audit` senza vulnerabilità.
+- Copertura della Telegram Bot API 10.5 con 194 metodi e wrapper dedicati, test di conformità inclusi.
+- Suite PHPUnit con 591 test e 1961 asserzioni, tutti superati (4 test saltati in ambienti senza estensioni opzionali); PHPStan livello 10 con `phpstan-strict-rules` e `phpstan-phpunit` a zero errori; `composer audit` senza vulnerabilità.
 - Protezioni verificate nel codice: secret token del webhook obbligatorio e confronto a tempo costante, validazione del token e URL API solo HTTPS, verifica TLS e nessun redirect in `CurlTransport`, file locali solo con `InputFile`, controllo IP dei webhook, verifica HMAC/Ed25519 dei Mini App, redazione dei segreti nei log, rate limiting per utente e configurazione immutabile.
 
 ## In corso

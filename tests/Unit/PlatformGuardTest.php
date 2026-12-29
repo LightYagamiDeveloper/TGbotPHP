@@ -42,6 +42,10 @@ final class PlatformGuardTest extends TestCase
     {
         $directory = sys_get_temp_dir() . '/tgbotphp-posix-' . bin2hex(random_bytes(4));
         mkdir($directory);
+        // A second directory: the 0500 assertion above narrows fileperms() for
+        // $directory, so the 0700 check needs a path PHPStan has not seen yet.
+        $writable = $directory . '-rw';
+        mkdir($writable);
         $file = $directory . '/secret.txt';
         file_put_contents($file, 'secret');
 
@@ -54,6 +58,10 @@ final class PlatformGuardTest extends TestCase
                     self::assertSame(0500, fileperms($directory) & 0777);
                 }
                 self::assertTrue($guard->restoreWritable($directory));
+                self::assertTrue($guard->restrictDirectory($writable));
+                if (PHP_OS_FAMILY !== 'Windows') {
+                    self::assertSame(0700, fileperms($writable) & 0777);
+                }
                 self::assertContains($guard->describe(), [
                     'Linux POSIX mode 0600 / 0500',
                     'macOS POSIX mode 0600 / 0500',
@@ -61,8 +69,10 @@ final class PlatformGuardTest extends TestCase
             }
         } finally {
             @chmod($directory, 0700);
+            @chmod($writable, 0700);
             @unlink($file);
             rmdir($directory);
+            rmdir($writable);
         }
     }
 
@@ -90,6 +100,7 @@ final class PlatformGuardTest extends TestCase
 
         self::assertFalse($guard->restrict($path));
         self::assertFalse($guard->isRestricted($path));
+        self::assertFalse($guard->restrictDirectory($path));
         self::assertFalse($guard->makeReadOnly($path));
         self::assertFalse($guard->restoreWritable($path));
         self::assertSame('Windows NTFS ACL (icacls owner-only)', $guard->describe());
@@ -109,6 +120,7 @@ final class PlatformGuardTest extends TestCase
 
             self::assertTrue($guard->restrict($path));
             self::assertTrue($guard->isRestricted($path));
+            self::assertTrue($guard->restrictDirectory($directory));
             self::assertTrue($guard->makeReadOnly($directory));
             self::assertTrue($guard->restoreWritable($directory));
             self::assertSame('Windows NTFS ACL (icacls owner-only)', $guard->describe());
@@ -150,6 +162,7 @@ final class PlatformGuardTest extends TestCase
 
             self::assertTrue($guard->restrict($path));
             self::assertTrue($guard->isRestricted($path));
+            self::assertTrue($guard->restrictDirectory($directory));
             self::assertTrue($guard->makeReadOnly($directory));
             self::assertTrue($guard->restoreWritable($directory));
         } finally {

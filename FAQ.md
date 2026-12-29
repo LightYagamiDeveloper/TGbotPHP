@@ -9,16 +9,20 @@ Per le domande più comuni sul progetto consulta la [FAQ del sito](wiki/FAQ.md).
 
 ## Quali sono i requisiti di sistema?
 
-- PHP 8.3 o successivo.
-- Estensioni PHP: `curl`, `json`, `mbstring`, `openssl`.
+- PHP 8.6 o successivo.
+- Estensioni PHP: `curl`, `json`. `sodium` è opzionale e serve a verificare la
+  firma dei Mini App senza token.
 
 ## Come si eseguono i test e l'analisi statica?
 
 ```bash
-composer test      # Esegue PHPUnit con copertura
-composer phpstan   # Esegue analisi statica livello 8
-composer phpcs     # Verifica conformità standard PSR-12
+composer test      # Esegue PHPUnit
+composer phpstan   # Esegue analisi statica livello 10
+composer check     # Esegue entrambi
 ```
+
+Lo stile del codice è verificato con PHP-CS-Fixer (PER-CS 2.0):
+`php-cs-fixer check --diff`.
 
 ## Come vengono protetti i token nei log?
 

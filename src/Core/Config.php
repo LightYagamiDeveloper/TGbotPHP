@@ -82,8 +82,17 @@ readonly class Config
     public ?string $localFileRoot;
 
     /**
+     * Require webhook requests to come from Telegram's published IP ranges.
+     *
+     * The default is false: requests are authorised by the secret token alone.
+     * When on, handle() answers 403 unless REMOTE_ADDR is inside the ranges
+     * Telegram publishes (see WebhookValidator::telegramIpRanges()).
+     */
+    public bool $verifyTelegramIp;
+
+    /**
      * @param string $token Bot token in the "<bot id>:<secret>" format
-     * @param string|false $secretToken Webhook secret token (1-256 characters: A-Z a-z 0-9 _ -).
+     * @param string|false $secretToken Webhook secret token (16-256 characters: A-Z a-z 0-9 _ -).
      *                                  Required for webhooks unless withUnauthenticatedWebhook() is used
      * @param string $apiBaseUrl Base URL of the Bot API server, without a trailing slash
      * @param bool $enforceHttps Reject plain HTTP base URLs
@@ -122,6 +131,7 @@ readonly class Config
         $this->maxWebhookBodyBytes = $extra['maxWebhookBodyBytes'];
         $this->acknowledgeHandlerErrors = $extra['acknowledgeHandlerErrors'];
         $this->localFileRoot = $extra['localFileRoot'];
+        $this->verifyTelegramIp = false;
     }
 
     /**
@@ -184,8 +194,8 @@ readonly class Config
 
         self::validateUrl($apiBaseUrl, $enforceHttps);
 
-        if ($secretToken !== false && preg_match('/^[\w-]{1,256}\z/', $secretToken) !== 1) {
-            throw new InvalidArgumentException('Secret token must be 1-256 characters: A-Z, a-z, 0-9, _ and -');
+        if ($secretToken !== false && preg_match('/^[\w-]{16,256}\z/', $secretToken) !== 1) {
+            throw new InvalidArgumentException('Secret token must be 16-256 characters: A-Z, a-z, 0-9, _ and -');
         }
     }
 
@@ -317,6 +327,18 @@ readonly class Config
     public function withLocalFileRoot(string $directory): static
     {
         return clone($this, ['localFileRoot' => self::resolvedRoot($directory)]);
+    }
+
+    /**
+     * Require webhook requests to come from Telegram's published IP ranges.
+     *
+     * The default is false. The check uses REMOTE_ADDR, so it only holds when
+     * the web server, or a trusted proxy in front of it, reports the real peer
+     * address; a request without REMOTE_ADDR is refused.
+     */
+    public function withTelegramIpVerification(bool $verify = true): static
+    {
+        return clone($this, ['verifyTelegramIp' => $verify]);
     }
 
     /**

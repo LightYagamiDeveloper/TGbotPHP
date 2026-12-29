@@ -126,7 +126,7 @@ function returnKind(string $description): string
     }
 
     return match (true) {
-        preg_match('/otherwise True/i', $returns) === 1 => 'object|true',
+        preg_match('/otherwise,?\s+True/i', $returns) === 1 => 'object|true',
         preg_match('/\bArray of\b/', $returns) === 1 => 'list',
         preg_match('/Returns True\b|True is returned/i', $returns) === 1 => 'bool',
         preg_match('/\bInt\b|\binteger\b/i', $returns) === 1 => 'int',

@@ -18,6 +18,13 @@ interface PrivateFileGuard
     /** True when $path is restricted to the current owner. */
     public function isRestricted(string $path): bool;
 
+    /**
+     * Restrict $directory to the current owner while keeping it writable and
+     * traversable (POSIX 0700, Windows owner-only ACL). For directories that
+     * must stay usable, unlike makeReadOnly().
+     */
+    public function restrictDirectory(string $directory): bool;
+
     /** Make $directory non-writable (POSIX 0500, owner-only / Windows icacls deny). */
     public function makeReadOnly(string $directory): bool;
 

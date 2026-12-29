@@ -60,6 +60,11 @@ class FileCache implements CacheInterface
             throw new StorageException("Cache directory is not writable: $directory");
         }
 
+        // mkdir(..., 0700) only applies to a directory created here: one that
+        // already existed may be group- or world-accessible. Tighten it to
+        // owner-only on every use (POSIX 0700 / Windows owner-only ACL).
+        PlatformGuard::current()->restrictDirectory($directory);
+
         $this->directory = rtrim($directory, '/\\');
     }
 

@@ -25,7 +25,7 @@ trait LocationMethods
      * @see https://core.telegram.org/bots/api#sendlocation
      */
     public function sendLocation(
-        int|string $chatId,
+        int|string|null $chatId,
         float $latitude,
         float $longitude,
         array|JsonSerializable|null $replyMarkup = null,
@@ -69,7 +69,8 @@ trait LocationMethods
      * Stop a live location before its period expires.
      *
      * @param array<string, mixed>|JsonSerializable|null $replyMarkup InlineKeyboardMarkup
-     * @param array<string, mixed> $options Extra parameters overriding the named ones
+     * @param array<string, mixed> $options inline_message_id and the other parameters
+     * @return array<string, mixed>|bool Edited Message, or true for inline messages
      *
      * @see https://core.telegram.org/bots/api#stopmessagelivelocation
      */
@@ -78,8 +79,8 @@ trait LocationMethods
         ?int $messageId,
         array|JsonSerializable|null $replyMarkup = null,
         array $options = [],
-    ): bool {
-        return $this->apiCallBool('stopMessageLiveLocation', [
+    ): array|bool {
+        return $this->apiCallObjectOrTrue('stopMessageLiveLocation', [
             'chat_id' => $chatId,
             'message_id' => $messageId,
             'reply_markup' => $replyMarkup,
@@ -96,7 +97,7 @@ trait LocationMethods
      * @see https://core.telegram.org/bots/api#sendvenue
      */
     public function sendVenue(
-        int|string $chatId,
+        int|string|null $chatId,
         float $latitude,
         float $longitude,
         string $title,
@@ -124,7 +125,7 @@ trait LocationMethods
      * @see https://core.telegram.org/bots/api#sendcontact
      */
     public function sendContact(
-        int|string $chatId,
+        int|string|null $chatId,
         string $phoneNumber,
         string $firstName,
         ?string $lastName = null,
@@ -148,7 +149,7 @@ trait LocationMethods
      * @param array<int, string|array<string, mixed>> $answers Answer texts or InputPollOption objects
      * @param string|null $type "regular" or "quiz"
      * @param array<string, mixed>|JsonSerializable|null $replyMarkup InlineKeyboardMarkup
-     * @param array<string, mixed> $options allows_multiple_answers, correct_option_id, explanation, open_period...
+     * @param array<string, mixed> $options allows_multiple_answers, correct_option_ids, explanation, open_period...
      * @return array<string, mixed> Sent Message
      *
      * @see https://core.telegram.org/bots/api#sendpoll

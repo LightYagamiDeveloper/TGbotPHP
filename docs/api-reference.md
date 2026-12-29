@@ -1,6 +1,6 @@
 ---
 title: "API reference"
-description: "Every method of the Telegram Bot API 10.4, the Bot routing API, the Config options, the exceptions, the utilities and the tgbot command line tool."
+description: "Every method of the Telegram Bot API 10.5, the Bot routing API, the Config options, the exceptions, the utilities and the tgbot command line tool."
 icon: code
 ---
 
@@ -122,7 +122,7 @@ use TGbotPHP\Core\RetryPolicy;
 
 new Config(
     token: '123456:ABC...',
-    secretToken: false,           // required for webhooks (1-256 chars: A-Z a-z 0-9 _ -)
+    secretToken: false,           // required for webhooks (16-256 chars: A-Z a-z 0-9 _ -)
     apiBaseUrl: Config::DEFAULT_API_URL, // or a local Bot API server
     enforceHttps: true,           // false only for a loopback server with a private certificate
     timeout: 10,                  // seconds; long polling adds its own timeout on top
@@ -136,7 +136,9 @@ new Config(
     // false answers 500 so Telegram retries a failed handler
     ->withHandlerErrorsAcknowledged(true)
     // directory a local Bot API server may read files from
-    ->withLocalFileRoot('/var/lib/telegram-bot-api');
+    ->withLocalFileRoot('/var/lib/telegram-bot-api')
+    // true refuses webhook requests not coming from Telegram's IP ranges
+    ->withTelegramIpVerification(false);
 ```
 
 `Config` is immutable: its properties are read-only, and each `with*()` method
@@ -194,7 +196,7 @@ $bot->downloadFile($fileId, '/tmp/download.jpg');
 
 ### Method groups
 
-Every method of Bot API 10.4 is implemented. `tests/Unit/BotApiCoverageTest.php`
+Every method of Bot API 10.5 is implemented. `tests/Unit/BotApiCoverageTest.php`
 checks each one against the official documentation: method name, required
 parameters, parameter names and result type.
 
@@ -210,7 +212,7 @@ parameters, parameter names and result type.
 | Widgets | `sendWidget`, `sendSharedWidget`, `answerWidgetQuery`, `editMessageWidgetData`, `editSharedWidgetData` |
 | Chats | `getChat`, `getChatMember`, `getChatAdministrators`, `getChatMemberCount`, `leaveChat`, `setChatTitle`, `setChatDescription`, `setChatPhoto`, `deleteChatPhoto`, `setChatPermissions`, `pinChatMessage`, `unpinChatMessage`, `unpinAllChatMessages`, `exportChatInviteLink`, `createChatInviteLink`, `editChatInviteLink`, `revokeChatInviteLink`, `approveChatJoinRequest`, `declineChatJoinRequest`, `setChatStickerSet`, `deleteChatStickerSet`, `answerChatJoinRequestQuery`, `createChatSubscriptionInviteLink`, `editChatSubscriptionInviteLink`, `sendChatJoinRequestWebApp`, `setChatMemberTag`, `getChatShareThemeBackdrops` |
 | Administration | `banChatMember`, `unbanChatMember`, `restrictChatMember`, `promoteChatMember`, `setChatAdministratorCustomTitle`, `banChatSenderChat`, `unbanChatSenderChat` |
-| Bot profile | `setMyCommands`, `getMyCommands`, `deleteMyCommands`, `setMyName`, `getMyName`, `setMyDescription`, `getMyDescription`, `setMyShortDescription`, `getMyShortDescription`, `setChatMenuButton`, `getChatMenuButton`, `setMyDefaultAdministratorRights`, `getMyDefaultAdministratorRights`, `removeMyProfilePhoto`, `setMyProfilePhoto` |
+| Bot profile | `setMyCommands`, `getMyCommands`, `deleteMyCommands`, `setMyName`, `getMyName`, `setMyDescription`, `getMyDescription`, `setMyShortDescription`, `getMyShortDescription`, `setChatMenuButton`, `getChatMenuButton`, `setMyDefaultAdministratorRights`, `getMyDefaultAdministratorRights`, `setMySettings`, `removeMyProfilePhoto`, `setMyProfilePhoto` |
 | Forum topics | `getForumTopicIconStickers`, `createForumTopic`, `editForumTopic`, `closeForumTopic`, `reopenForumTopic`, `deleteForumTopic`, `unpinAllForumTopicMessages`, `editGeneralForumTopic`, `closeGeneralForumTopic`, `reopenGeneralForumTopic`, `hideGeneralForumTopic`, `unhideGeneralForumTopic`, `unpinAllGeneralForumTopicMessages` |
 | Stickers | `sendSticker`, `getStickerSet`, `getCustomEmojiStickers`, `uploadStickerFile`, `createNewStickerSet`, `addStickerToSet`, `setStickerPositionInSet`, `deleteStickerFromSet`, `setStickerEmojiList`, `setStickerKeywords`, `setStickerSetTitle`, `deleteStickerSet`, `replaceStickerInSet`, `setCustomEmojiStickerSetThumbnail`, `setStickerMaskPosition`, `setStickerSetThumbnail` |
 | Reactions | `setMessageReaction`, `deleteAllMessageReactions`, `deleteMessageReaction` |

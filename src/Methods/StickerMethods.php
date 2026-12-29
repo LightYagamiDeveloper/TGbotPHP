@@ -29,7 +29,7 @@ trait StickerMethods
      * @see https://core.telegram.org/bots/api#sendsticker
      */
     public function sendSticker(
-        int|string $chatId,
+        int|string|null $chatId,
         string|InputFile $sticker,
         array|JsonSerializable|null $replyMarkup = null,
         array $options = [],

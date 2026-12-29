@@ -12,6 +12,23 @@ Versioning](https://semver.org/spec/v2.0.0.html).
 
 - README: nota di derivazione con i crediti al progetto upstream e sezione
   sullo stato del fork.
+- **Telegram Bot API 10.5**: `ApiClient::BOT_API_VERSION` is now `10.5`; all
+  194 methods and 29 update types are checked against `tools/bot-api.json`.
+- `getChatShareThemeBackdrops()` returns the `ChatShareThemeBackdrops` object
+  with its `backdrops` list, not a plain list.
+- The `chat_id` of `sendMessage()`, `sendPhoto()`, `sendAudio()`,
+  `sendDocument()`, `sendVideo()`, `sendSticker()`, `sendAnimation()`,
+  `sendVoice()`, `sendVideoNote()`, `sendLivePhoto()`, `sendRichMessage()`,
+  `sendLocation()`, `sendVenue()` and `sendContact()` accepts `null`: pass it
+  with `ephemeral_message_parameters` in `$options` for an ephemeral reply.
+- `stopMessageLiveLocation()` returns the edited message, or `true` for inline
+  messages, instead of `bool`.
+- `getMe()` is documented to return `BotFullInfo`, with the bot settings and
+  capabilities.
+- `UpdateParser::UPDATE_TYPES` lists `widget_query` and `shared_widget_query`
+  right after `callback_query`, in the order of the Bot API documentation.
+- `tgbot bot:info` also reports the `has_topic_sidebar` and
+  `needs_inline_query_location` capabilities returned by `getMe()`.
 
 ### Added
 
@@ -21,6 +38,9 @@ Versioning](https://semver.org/spec/v2.0.0.html).
   `getUniqueGift`, `deleteBusinessAccountGift`) and 2 new update types
   (`widget_query`, `shared_widget_query`) for HTML Widgets and business account
   gifts.
+- Added `setMySettings()` to change the settings of the bot (inline queries,
+  topic sidebar, callback query mode, ...): settings that are not given stay
+  unchanged.
 - Added `WidgetMethods` trait to `ApiClient`.
 - Added `LogRedactor::safeExceptionMessage()` for sanitizing exception messages
   against CRLF log injection (CWE-117) and masking sensitive tokens in webhook
@@ -280,8 +300,8 @@ Versioning](https://semver.org/spec/v2.0.0.html).
   - `sendVenue`: `foursquare_*`, `google_place_*`
   - `sendPoll`: everything except `type` (the answers argument is now named
     `$answers`)
-  - `sendAnimation`, `sendVideo`: `duration`, `width`, `height`, `thumbnail`,
-    `supports_streaming`
+  - `sendAnimation`, `sendVideo`: `duration`, `width`, `height`, `thumbnail`
+  - `sendVideo`: `supports_streaming`
   - `sendInvoice`: `provider_token`, `max_tip_amount`, `suggested_tip_amounts`
   - `answerInlineQuery`: `button` replaces `switchPmText`/`switchPmParameter`
 - `promoteChatMember()` takes the rights as an array:

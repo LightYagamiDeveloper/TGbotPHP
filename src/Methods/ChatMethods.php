@@ -45,13 +45,17 @@ trait ChatMethods
     /**
      * Get the administrators of a chat.
      *
+     * @param bool|null $returnBots Whether bots should be included in the list
      * @return list<array<string, mixed>>
      *
      * @see https://core.telegram.org/bots/api#getchatadministrators
      */
-    public function getChatAdministrators(int|string $chatId): array
+    public function getChatAdministrators(int|string $chatId, ?bool $returnBots = null): array
     {
-        return $this->apiCallList('getChatAdministrators', ['chat_id' => $chatId]);
+        return $this->apiCallList('getChatAdministrators', [
+            'chat_id' => $chatId,
+            'return_bots' => $returnBots,
+        ]);
     }
 
     /**
@@ -100,7 +104,7 @@ trait ChatMethods
      *
      * @see https://core.telegram.org/bots/api#setchatdescription
      */
-    public function setChatDescription(int|string $chatId, string $description): bool
+    public function setChatDescription(int|string $chatId, ?string $description = null): bool
     {
         return $this->apiCallBool('setChatDescription', [
             'chat_id' => $chatId,
@@ -430,12 +434,12 @@ trait ChatMethods
      * Get the backdrops usable as the background of a sharing theme.
      *
      * @param array<string, mixed> $options Extra parameters overriding the named ones
-     * @return list<array<string, mixed>>
+     * @return array<string, mixed> ChatShareThemeBackdrops object with a "backdrops" list
      *
      * @see https://core.telegram.org/bots/api#getchatsharethemebackdrops
      */
     public function getChatShareThemeBackdrops(array $options = []): array
     {
-        return $this->apiCallList('getChatShareThemeBackdrops', [], $options);
+        return $this->apiCallObject('getChatShareThemeBackdrops', [], $options);
     }
 }

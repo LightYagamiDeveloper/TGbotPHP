@@ -27,6 +27,19 @@ trait PosixFileModeGuard
     }
 
     /**
+     * Restrict a directory to the owner while keeping it writable.
+     *
+     * 0700 lets the owner list, traverse and write; group and others get
+     * nothing. Unlike restrict(), the execute bit is kept: a directory
+     * without it cannot be entered. is_dir() keeps the mode restricted to
+     * directories, never files.
+     */
+    public function restrictDirectory(string $directory): bool
+    {
+        return is_dir($directory) && GuardedCall::run(static fn(): bool => chmod($directory, 0700)) === true;
+    }
+
+    /**
      * Revoke write access from a directory without granting it to group or others.
      *
      * 0500 keeps owner read+execute (needed to list and traverse the directory)
