@@ -95,4 +95,4 @@ Without listeners, `handle()` and `poll()` log it and continue, and
 - A custom `TransportInterface` needs `download()`.
 
 The complete list is in the
-[CHANGELOG](https://github.com/LightYagami28/TGbotPHP/blob/main/CHANGELOG.md).
+[CHANGELOG](https://github.com/LightYagamiDeveloper/TGbotPHP/blob/main/CHANGELOG.md).

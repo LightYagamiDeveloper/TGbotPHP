@@ -61,4 +61,4 @@ There is no framework-specific package.
 each bot its own URL and secret. With long polling, run one process per bot.
 
 **Is it free?** Yes, under the [Apache License
-2.0](https://github.com/LightYagami28/TGbotPHP/blob/main/LICENSE).
+2.0](https://github.com/LightYagamiDeveloper/TGbotPHP/blob/main/LICENSE).

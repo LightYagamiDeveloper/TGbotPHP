@@ -165,4 +165,4 @@ environment.
 ## Reporting a vulnerability
 
 Do not open a public issue. Follow the [security
-policy](https://github.com/LightYagami28/TGbotPHP/blob/main/SECURITY.md).
+policy](https://github.com/LightYagamiDeveloper/TGbotPHP/blob/main/SECURITY.md).

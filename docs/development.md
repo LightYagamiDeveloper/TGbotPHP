@@ -115,4 +115,4 @@ Workflows use read-only tokens, except `release.yml`, which can create releases.
 ## Contributing
 
 See
-[CONTRIBUTING.md](https://github.com/LightYagami28/TGbotPHP/blob/main/CONTRIBUTING.md)
+[CONTRIBUTING.md](https://github.com/LightYagamiDeveloper/TGbotPHP/blob/main/CONTRIBUTING.md)

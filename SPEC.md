@@ -3,11 +3,11 @@
 ## Obiettivo
 
 TGbotPHP è finito quando la libreria PHP (pacchetto Composer
-`lightyagami28/tgbotphp`, namespace `TGbotPHP\`) copre tutti i metodi e i tipi
+`lightyagamideveloper/tgbotphp`, namespace `TGbotPHP\`) copre tutti i metodi e i tipi
 di aggiornamento dell'ultima versione della Bot API di Telegram, con coverage di
 riga al 100%, PHPStan livello 10 senza errori, zero avvisi nei test e
-documentazione allineata al codice. Non ha dipendenze a runtime oltre a
-`ext-curl` e `ext-json`.
+documentazione allineata al codice. Dipendenze runtime: `ext-curl`, `ext-json`
+e `symfony/process`.
 
 ## Stato attuale verificato
 
@@ -17,7 +17,7 @@ fork di OpenTelegramFiles/TGbotPHP.
 | Componente | Valore | File |
 | --- | --- | --- |
 | PHP | `^8.6` (CI su 8.6) | `composer.json`, `.github/workflows/tests.yml` |
-| Estensioni | `curl`, `json` obbligatorie; `sodium` facoltativa | `composer.json` |
+| Dipendenze runtime | `ext-curl`, `ext-json`, `symfony/process` (`sodium` facoltativa) | `composer.json` |
 | Bot API coperta | 10.5 | `tools/bot-api.json` |
 | PHPUnit | ^13.4 | `composer.json` |
 | PHPStan | ^2.3, livello 10 (+ phpstan-phpunit ^2.1, phpstan-strict-rules ^2.1) | `composer.json`, `phpstan.neon.dist` |

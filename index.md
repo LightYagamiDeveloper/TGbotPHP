@@ -39,7 +39,7 @@ $bot->poll();
 ## Installation
 
 ```bash
-composer require lightyagami28/tgbotphp
+composer require lightyagamideveloper/tgbotphp
 ```
 
 ## What it covers
@@ -96,10 +96,10 @@ vendor/bin/tgbot webhook:set --url=https://example.com/webhook.php --secret="$TE
 ## Project
 
 - [Security
-  policy](https://github.com/LightYagami28/TGbotPHP/blob/main/SECURITY.md):
+  policy](https://github.com/LightYagamiDeveloper/TGbotPHP/blob/main/SECURITY.md):
   how to report a vulnerability
 - [Changelog](wiki/Changelog.md): the releases and the migration notes
-- [Contributing](https://github.com/LightYagami28/TGbotPHP/blob/main/CONTRIBUTING.md):
+- [Contributing](https://github.com/LightYagamiDeveloper/TGbotPHP/blob/main/CONTRIBUTING.md):
   how to propose a change
-- [Support](https://github.com/LightYagami28/TGbotPHP/blob/main/SUPPORT.md):
+- [Support](https://github.com/LightYagamiDeveloper/TGbotPHP/blob/main/SUPPORT.md):
   where to ask questions

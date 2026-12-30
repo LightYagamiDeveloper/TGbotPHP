@@ -25,7 +25,7 @@ never `vendor/`, `src/` or the cache directory.
 ### 2. Entry point
 
 `public/webhook.php` (see
-[`examples/webhook.php`](https://github.com/LightYagami28/TGbotPHP/blob/main/examples/webhook.php)
+[`examples/webhook.php`](https://github.com/LightYagamiDeveloper/TGbotPHP/blob/main/examples/webhook.php)
 for a complete bot):
 
 ```php
@@ -152,7 +152,7 @@ journalctl -u telegram-bot -f
 
 With the `pcntl` extension, handle `SIGTERM` to stop cleanly between updates
 (see
-[`examples/polling.php`](https://github.com/LightYagami28/TGbotPHP/blob/main/examples/polling.php)).
+[`examples/polling.php`](https://github.com/LightYagamiDeveloper/TGbotPHP/blob/main/examples/polling.php)).
 
 ### Docker
 

@@ -13,7 +13,7 @@ icon: download
 ## Installation via Composer
 
 ```bash
-composer require lightyagami28/tgbotphp
+composer require lightyagamideveloper/tgbotphp
 ```
 
 ## Setup
@@ -130,6 +130,6 @@ $bot = new Bot(new Config(
 
 - [API Reference](api-reference.md)
 - [Advanced Features](advanced.md)
-- [Examples](https://github.com/LightYagami28/TGbotPHP/tree/main/examples)
+- [Examples](https://github.com/LightYagamiDeveloper/TGbotPHP/tree/main/examples)
 - [Security
-  Guide](https://github.com/LightYagami28/TGbotPHP/blob/main/SECURITY.md)
+  Guide](https://github.com/LightYagamiDeveloper/TGbotPHP/blob/main/SECURITY.md)

@@ -1,6 +1,6 @@
 {
   "$schema": "https://context7.com/schema/context7.json",
-  "url": "https://context7.com/lightyagami28/tgbotphp",
+  "url": "https://context7.com/lightyagamideveloper/tgbotphp",
   "public_key": "pk_CNDowHt2WCx9q2obOel6V",
   "projectTitle": "TGbotPHP",
   "description": "PHP framework for the Telegram Bot API: typed API client for every Bot API method, routing, middleware, conversations, webhooks, long polling, a tgbot CLI and a BotTester testing kit.",

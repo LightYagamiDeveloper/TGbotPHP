@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "16668845c2835032a88a6a4623673aca",
+    "content-hash": "1db61d275046fb0517b7d989d6bbb394",
     "packages": [
         {
             "name": "symfony/process",

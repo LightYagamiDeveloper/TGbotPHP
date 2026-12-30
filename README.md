@@ -17,7 +17,7 @@ fork è mantenuto da Light Yagami e aggiunge le modifiche locali.
 
 ## Stato
 
-Manutenuto da Light Yagami ([@LightYagami28](https://github.com/LightYagami28)).
+Manutenuto da Light Yagami ([@LightYagamiDeveloper](https://github.com/LightYagamiDeveloper)).
 Il pacchetto non è ancora pubblicato su Packagist: si installa dal repository
 VCS (vedi sotto).
 
@@ -25,7 +25,7 @@ VCS (vedi sotto).
 
 - PHP 8.6 o successivo, con estensioni `curl` e `json`.
 - Un endpoint HTTPS solo se si ricevono aggiornamenti tramite webhook.
-- Nessuna dipendenza runtime di terze parti.
+- Dipendenza runtime: `symfony/process` (esecuzione sicura di processi).
 
 ## Installazione
 
@@ -33,14 +33,14 @@ Il pacchetto non è ancora pubblicato su Packagist: va aggiunto il repository VC
 
 ```bash
 composer config repositories.tgbotphp vcs https://github.com/LightYagamiDeveloper/TGbotPHP
-composer require lightyagami28/tgbotphp:dev-main
+composer require lightyagamideveloper/tgbotphp:dev-main
 ```
 
 In alternativa, da una copia locale del repository:
 
 ```bash
 composer config repositories.tgbotphp path /percorso/TGbotPHP
-composer require lightyagami28/tgbotphp:@dev
+composer require lightyagamideveloper/tgbotphp:@dev
 ```
 
 ## Uso rapido

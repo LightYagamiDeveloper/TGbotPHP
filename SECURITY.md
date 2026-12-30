@@ -3,7 +3,7 @@
 ## Segnalare una vulnerabilità
 
 Non aprire una issue pubblica. Usa GitHub Security Advisories:
-<https://github.com/LightYagami28/TGbotPHP/security/advisories/new>
+<https://github.com/LightYagamiDeveloper/TGbotPHP/security/advisories/new>
 Non includere token, segreti o dati personali nella segnalazione.
 
 ## Versioni supportate

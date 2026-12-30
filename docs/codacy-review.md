@@ -14,7 +14,7 @@ Rilevazione del 2026-11-22 tramite Codacy API v3:
 - `POST .../issues/search` con corpo
   `{"levels":["Error","High","Warning","Info"],"pageSize":100}`.
 
-Gli endpoint sono sotto `/api/v3/analysis/organizations/gh/LightYagami28/`
+Gli endpoint sono sotto `/api/v3/analysis/organizations/gh/LightYagamiDeveloper/`
 nella sezione `repositories/TGbotPHP`.
 La paginazione della search è **cursor-based** (`?cursor=N`): il campo `page`
 nel corpo viene ignorato.

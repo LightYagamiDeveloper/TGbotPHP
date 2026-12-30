@@ -21,7 +21,7 @@ Manifests in this directory deploy two modes of the bot:
 
 - Kubernetes cluster with an Ingress controller (e.g. `ingress-nginx`)
 - cert-manager installed with a `ClusterIssuer` named `letsencrypt-prod`
-- Container image `ghcr.io/lightyagami28/tgbotphp:2.0.0` available to the cluster.
+- Container image `ghcr.io/lightyagamideveloper/tgbotphp:2.0.0` available to the cluster.
   `deployment.yaml` pins an immutable digest placeholder: replace the
   `sha256:...` value with the digest printed by your registry after the push
   (`docker buildx imagetools inspect <image>:<tag>`), in both Deployments.

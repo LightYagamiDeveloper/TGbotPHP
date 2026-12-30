@@ -1,15 +1,15 @@
 {
-    "name": "lightyagami28/tgbotphp",
+    "name": "lightyagamideveloper/tgbotphp",
     "description": "PHP framework for the Telegram Bot API: typed API client, routing, middleware, conversations, webhooks and long polling",
     "type": "library",
     "license": "Apache-2.0",
     "authors": [
         {
-            "name": "LightYagami28",
+            "name": "LightYagamiDeveloper",
             "role": "Developer"
         }
     ],
-    "homepage": "https://github.com/LightYagami28/TGbotPHP",
+    "homepage": "https://github.com/LightYagamiDeveloper/TGbotPHP",
     "keywords": [
         "telegram",
         "bot",

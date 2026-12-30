@@ -14,7 +14,7 @@ icon: rocket
 ## 2. Install
 
 ```bash
-composer require lightyagami28/tgbotphp
+composer require lightyagamideveloper/tgbotphp
 ```
 
 You need PHP 8.6 or later with the `curl` and `json` extensions.

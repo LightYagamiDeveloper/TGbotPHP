@@ -5,9 +5,9 @@ icon: clock-rotate-left
 ---
 
 The complete history, with migration notes, is in
-[CHANGELOG.md](https://github.com/LightYagami28/TGbotPHP/blob/main/CHANGELOG.md).
+[CHANGELOG.md](https://github.com/LightYagamiDeveloper/TGbotPHP/blob/main/CHANGELOG.md).
 Releases are published on the [releases
-page](https://github.com/LightYagami28/TGbotPHP/releases).
+page](https://github.com/LightYagamiDeveloper/TGbotPHP/releases).
 
 ## Unreleased
 
@@ -27,7 +27,7 @@ page](https://github.com/LightYagami28/TGbotPHP/releases).
 - **Security**: `handle()` answers 403 unless a webhook secret is configured
   (`TELEGRAM_SECRET_TOKEN`, `openssl rand -hex 32`). Call
   `Config::withUnauthenticatedWebhook()` to keep the previous behavior. See
-[CHANGELOG.md](https://github.com/LightYagami28/TGbotPHP/blob/main/CHANGELOG.md).
+[CHANGELOG.md](https://github.com/LightYagamiDeveloper/TGbotPHP/blob/main/CHANGELOG.md).
 
 ## 3.0.0
 

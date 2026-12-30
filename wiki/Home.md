@@ -61,9 +61,9 @@ $bot->poll();
 
 ## Links
 
-- [Repository](https://github.com/LightYagami28/TGbotPHP)
-- [Issues](https://github.com/LightYagami28/TGbotPHP/issues)
+- [Repository](https://github.com/LightYagamiDeveloper/TGbotPHP)
+- [Issues](https://github.com/LightYagamiDeveloper/TGbotPHP/issues)
 - [Security
-  policy](https://github.com/LightYagami28/TGbotPHP/blob/main/SECURITY.md)
+  policy](https://github.com/LightYagamiDeveloper/TGbotPHP/blob/main/SECURITY.md)
 - License: [Apache
-  2.0](https://github.com/LightYagami28/TGbotPHP/blob/main/LICENSE)
+  2.0](https://github.com/LightYagamiDeveloper/TGbotPHP/blob/main/LICENSE)

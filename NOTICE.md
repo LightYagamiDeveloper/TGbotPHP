@@ -13,7 +13,7 @@ il piano di lavoro in [ROADMAP.md](ROADMAP.md).
 - **Autore e manutentore**: Alessandro Maule (Light Yagami).
 **Licenza**: Apache License,
 - Version 2.0. Il testo integrale è in
-  [LICENSE](https://github.com/LightYagami28/TGbotPHP/blob/main/LICENSE). La
+  [LICENSE](https://github.com/LightYagamiDeveloper/TGbotPHP/blob/main/LICENSE). La
   licenza dichiarata in `composer.json` è `Apache-2.0`.
 
 ## 2. Riferimenti alla Telegram Bot API

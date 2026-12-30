@@ -5,7 +5,7 @@ abstract: "Libreria PHP per la Telegram Bot API con routing, middleware, convers
 type: software
 version: 2.0.0
 license: "Apache-2.0"
-repository-code: "https://github.com/LightYagami28/TGbotPHP"
+repository-code: "https://github.com/LightYagamiDeveloper/TGbotPHP"
 authors:
   - family-names: Maule
     given-names: Alessandro

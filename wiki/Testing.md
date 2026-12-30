@@ -110,6 +110,6 @@ handler fails the test.
 
 The library's own suite also runs against the real Telegram API
 (`vendor/bin/phpunit --testsuite e2e`). See
-[`docs/testing.md`](https://github.com/LightYagami28/TGbotPHP/blob/main/docs/testing.md).
+[`docs/testing.md`](https://github.com/LightYagamiDeveloper/TGbotPHP/blob/main/docs/testing.md).
 For your bot, a test bot created with @BotFather and a private chat with it are
 enough to try it by hand.
