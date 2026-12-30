@@ -10,11 +10,8 @@ use stdClass;
 use TGbotPHP\Support\SafeFileRemover;
 use TGbotPHP\Support\Value;
 
-/**
- */
 final class ValueTest extends TestCase
 {
-
     public function testInt(): void
     {
         self::assertSame(5, Value::int(5));

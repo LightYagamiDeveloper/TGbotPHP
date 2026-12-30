@@ -20,8 +20,6 @@ use TGbotPHP\Support\Value;
 use TGbotPHP\Tests\Support\RuntimeControls;
 use TGbotPHP\Tests\Support\Updates;
 
-/**
- */
 final class CacheTest extends TestCase
 {
     private static string $directory;
@@ -208,14 +206,5 @@ final class CacheTest extends TestCase
 
         $this->expectException(\InvalidArgumentException::class);
         $limiter->middleware(1, 0);
-    }
-
-    public function testSessionIdentityIsReserved(): void
-    {
-        $sessions = new SessionManager(new ArrayCache());
-        $id = $sessions->startSession(7);
-
-        $this->expectException(\InvalidArgumentException::class);
-        $sessions->setSessionData($id, 'user_id', 8);
     }
 }

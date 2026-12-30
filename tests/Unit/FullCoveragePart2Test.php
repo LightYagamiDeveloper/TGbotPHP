@@ -32,8 +32,6 @@ use TGbotPHP\Utilities\MessageParser;
 
 final class FullCoveragePart2Test extends TestCase
 {
-
-
     /**
      * @return array<string, array{callable(): Config}>
      */

@@ -10,8 +10,6 @@ use TGbotPHP\Framework\Bot;
 use TGbotPHP\Testing\FakeTransport;
 use TGbotPHP\Tests\Support\Updates;
 
-/**
- */
 final class ConsoleWebhookTest extends TestCase
 {
     private FakeTransport $transport;

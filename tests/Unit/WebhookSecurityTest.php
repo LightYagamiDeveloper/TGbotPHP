@@ -15,8 +15,6 @@ use TGbotPHP\Security\WebhookValidator;
 use TGbotPHP\Testing\FakeTransport;
 use TGbotPHP\Tests\Support\Updates;
 
-/**
- */
 final class WebhookSecurityTest extends TestCase
 {
     /** A webhook secret that satisfies the 16-256 character rule. */

@@ -33,8 +33,10 @@ final class WindowsPrivateFileGuard implements PrivateFileGuard
         }
 
         $normalized = $this->normalizePath($path);
+        $command = 'icacls ' . $this->arg($normalized)
+            . ' /inheritance:r /grant:r ' . $this->arg($this->user . ':(F)');
 
-        return $this->run('icacls ' . $this->arg($normalized) . ' /inheritance:r /grant:r ' . $this->arg($this->user . ':(F)')) === 0;
+        return $this->run($command) === 0;
     }
 
     #[Override]
@@ -76,7 +78,10 @@ final class WindowsPrivateFileGuard implements PrivateFileGuard
         }
 
         // Deny write/delete to the current user; keep read+execute.
-        return $this->run('icacls ' . $this->arg($this->normalizePath($directory)) . ' /deny ' . $this->arg($this->user . ':(W,D)')) === 0;
+        $command = 'icacls ' . $this->arg($this->normalizePath($directory))
+            . ' /deny ' . $this->arg($this->user . ':(W,D)');
+
+        return $this->run($command) === 0;
     }
 
     #[Override]

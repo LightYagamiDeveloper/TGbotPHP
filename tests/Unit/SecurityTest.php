@@ -15,8 +15,6 @@ use TGbotPHP\Security\WebhookValidator;
 use TGbotPHP\Testing\FakeTransport;
 use TGbotPHP\Tests\Support\Updates;
 
-/**
- */
 final class SecurityTest extends TestCase
 {
     public function testSecretTokenValidation(): void

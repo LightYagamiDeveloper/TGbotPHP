@@ -18,13 +18,14 @@ switch ($path) {
             }
         }
 
-        echo json_encode([
+        $payload = json_encode([
             'method' => $_SERVER['REQUEST_METHOD'] ?? '',
             'content_type' => $_SERVER['CONTENT_TYPE'] ?? null,
             'user_agent' => $_SERVER['HTTP_USER_AGENT'] ?? null,
             'post' => $_POST,
             'files' => $files,
         ], JSON_THROW_ON_ERROR);
+        file_put_contents('php://output', $payload);
         break;
 
     case '/redirect':

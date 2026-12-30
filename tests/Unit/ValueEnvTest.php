@@ -10,12 +10,8 @@ use stdClass;
 use TGbotPHP\Support\SafeFileRemover;
 use TGbotPHP\Support\Value;
 
-/**
- */
 final class ValueEnvTest extends TestCase
 {
-
-
     public function testEnv(): void
     {
         putenv('TGBOTPHP_TEST_VAR=value');

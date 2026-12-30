@@ -73,7 +73,12 @@ declare(strict_types=1);
         return preg_match('/Bot API (\d+\.\d+)/', $html, $match) === 1 ? $match[1] : 'unknown';
     };
 
-    $extractSpec = static function (string $html) use ($extractFields, $extractParameters, $returnKind, $extractVersion): array {
+    $extractSpec = static function (string $html) use (
+        $extractFields,
+        $extractParameters,
+        $returnKind,
+        $extractVersion,
+    ): array {
         $document = new DOMDocument();
         @$document->loadHTML($html, LIBXML_NOERROR);
 
