@@ -48,7 +48,7 @@ minima è PHP (PHP: Hypertext Preprocessor) 8.6.
   Sigstore. Le immagini Docker pinnano le basi per digest.
 - **Verifica degli artefatti**: scaricare archivio, checksum e SBOM dalla
   release e verificare l'attestazione con
-  `gh attestation verify <file> --repo LightYagami28/TGbotPHP`.
+  `gh attestation verify <file> --repo LightYagamiDeveloper/TGbotPHP`.
 - **Conformità**: le misure seguono l'Open Web Application Security Project
   (OWASP) Top 10 2025 (A01, A02, A03, A04, A05, A06, A09, A10), il National
   Institute of Standards and Technology (NIST) Cybersecurity Framework (CSF)
