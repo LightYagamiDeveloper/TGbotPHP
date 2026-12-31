@@ -40,7 +40,7 @@ class Keyboard
     {
         $urlButtons = [];
         foreach ($links as $text => $url) {
-            $urlButtons[] = self::urlButton((string) $text, $url);
+            $urlButtons[] = ['text' => (string) $text, 'url' => $url];
         }
 
         return ['inline_keyboard' => [$urlButtons]];
@@ -159,21 +159,6 @@ class Keyboard
         return ['text' => $text, 'callback_data' => $callbackData];
     }
 
-    /**
-     * @return array<string, string>
-     */
-    public static function urlButton(string $text, string $url): array
-    {
-        return ['text' => $text, 'url' => $url];
-    }
-
-    /**
-     * @return array<string, mixed>
-     */
-    public static function webAppButton(string $text, string $url): array
-    {
-        return ['text' => $text, 'web_app' => ['url' => $url]];
-    }
 
     /**
      * @param array<int|string, string> $buttons

@@ -35,7 +35,7 @@ final class InlineKeyboard implements JsonSerializable
     /** Add a URL button to the current row. */
     public function url(string $text, string $url): self
     {
-        $this->current[] = Keyboard::urlButton($text, $url);
+        $this->current[] = ['text' => $text, 'url' => $url];
 
         return $this;
     }
@@ -43,7 +43,7 @@ final class InlineKeyboard implements JsonSerializable
     /** Add a Web App button to the current row. */
     public function webApp(string $text, string $url): self
     {
-        $this->current[] = Keyboard::webAppButton($text, $url);
+        $this->current[] = ['text' => $text, 'web_app' => ['url' => $url]];
 
         return $this;
     }
