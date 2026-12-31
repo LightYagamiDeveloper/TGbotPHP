@@ -27,6 +27,7 @@ use TGbotPHP\Testing\FakeTransport;
 use TGbotPHP\Testing\FakeUpdate;
 use TGbotPHP\Tests\Support\RuntimeControls;
 use TGbotPHP\Tests\Support\Updates;
+use TGbotPHP\Utilities\InlineKeyboard;
 use TGbotPHP\Utilities\Keyboard;
 use TGbotPHP\Utilities\MessageParser;
 
@@ -187,8 +188,9 @@ final class FullCoveragePart2Test extends TestCase
         self::assertSame([], MessageParser::extractHashtags('no tags'));
         self::assertSame([], MessageParser::extractUrls('no links'));
         self::assertSame([], MessageParser::extractEmails('no mail'));
-        self::assertSame(Keyboard::inline(['Yes' => 'yes']), Keyboard::row(['Yes' => 'yes']));
-        $row = Keyboard::inlineBuilder()->button('Yes', 'yes')->toArray()['inline_keyboard'][0] ?? null;
+        $inline = Keyboard::inline(['Yes' => 'yes']);
+        self::assertSame('yes', $inline['inline_keyboard'][0][0]['callback_data'] ?? null);
+        $row = InlineKeyboard::make()->button('Yes', 'yes')->toArray()['inline_keyboard'][0] ?? null;
         self::assertSame([['text' => 'Yes', 'callback_data' => 'yes']], $row);
     }
 
@@ -208,7 +210,7 @@ final class FullCoveragePart2Test extends TestCase
         $blocked = sys_get_temp_dir() . '/tgbotphp-block-' . bin2hex(random_bytes(2));
         mkdir($blocked);
         $transport->queueResult(['file_id' => 'f', 'file_path' => 'documents/a.pdf']);
-        $transport->queueRaw('pdf');
+        $transport->queueJson('pdf');
         try {
             $client->downloadFile('f', $blocked);
             self::fail('Renamed a download onto a directory');

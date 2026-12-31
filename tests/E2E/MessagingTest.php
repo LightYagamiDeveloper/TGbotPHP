@@ -72,7 +72,7 @@ final class MessagingTest extends TelegramTestCase
         );
 
         // Quotes and apostrophes must survive HTML escaping (Telegram rejects &apos;)
-        $text = Formatter::bold('TGbotPHP E2E') . "\n" . Formatter::escape("it's <not> a \"tag\" & more");
+        $text = Formatter::wrap('b', 'TGbotPHP E2E') . "\n" . Formatter::escape("it's <not> a \"tag\" & more");
         $message = $this->track($this->bot->sendMessage($chatId, $text, replyMarkup: $keyboard));
 
         self::assertSame("TGbotPHP E2E\nit's <not> a \"tag\" & more", $message['text'] ?? null);
@@ -82,7 +82,7 @@ final class MessagingTest extends TelegramTestCase
         $edited = $this->bot->editMessageText(
             $chatId,
             self::messageId($message),
-            Formatter::italic('edited'),
+            Formatter::wrap('i', 'edited'),
             replyMarkup: $keyboard,
         );
         self::assertIsArray($edited);
@@ -172,7 +172,7 @@ final class MessagingTest extends TelegramTestCase
             $message = $this->track($this->bot->sendPhoto(
                 $this->chatId(),
                 InputFile::fromPath($path),
-                Formatter::bold('Photo') . ' upload',
+                Formatter::wrap('b', 'Photo') . ' upload',
             ));
         } finally {
             unlink($path);

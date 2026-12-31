@@ -78,7 +78,7 @@ final class ApiClientPart4Test extends TestCase
     public function testDownloadFile(): void
     {
         $this->transport->queueResult(['file_id' => 'f', 'file_path' => 'photos/file_1.jpg']);
-        $this->transport->queueRaw('binary-data');
+        $this->transport->queueJson('binary-data');
 
         self::assertSame('binary-data', $this->client->downloadFile('f'));
         self::assertSame(
@@ -92,7 +92,7 @@ final class ApiClientPart4Test extends TestCase
         $destination = sys_get_temp_dir() . '/tgbotphp-download-' . bin2hex(random_bytes(4));
         $this->transport->queueResult(['file_id' => 'f', 'file_path' => 'documents/a.pdf',
             'file_size' => 50 * 1024 * 1024]);
-        $this->transport->queueRaw('pdf-data');
+        $this->transport->queueJson('pdf-data');
 
         try {
             self::assertSame($destination, $this->client->downloadFile('f', $destination));
@@ -111,7 +111,7 @@ final class ApiClientPart4Test extends TestCase
     {
         $destination = sys_get_temp_dir() . '/tgbotphp-download-' . bin2hex(random_bytes(4));
         $this->transport->queueResult(['file_id' => 'f', 'file_path' => 'documents/a.pdf']);
-        $this->transport->queueRaw('Not Found', 404);
+        $this->transport->queueJson('Not Found', 404);
 
         try {
             $this->client->downloadFile('f', $destination);

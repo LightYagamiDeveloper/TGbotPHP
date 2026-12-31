@@ -39,10 +39,10 @@ $bot->setMyCommands([
 ]);
 
 $bot->command('start', function (stdClass $message, Bot $bot, string $payload): void {
-    $text = 'Welcome to ' . Formatter::bold('TGbotPHP') . '!';
+    $text = 'Welcome to ' . Formatter::wrap('b', 'TGbotPHP') . '!';
 
     if ($payload !== '') {
-        $text .= "\nDeep link payload: " . Formatter::code($payload);
+        $text .= "\nDeep link payload: " . Formatter::wrap('code', $payload);
     }
 
     $bot->reply($message, $text);

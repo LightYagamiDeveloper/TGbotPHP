@@ -87,7 +87,7 @@ final class ApiClientPart3Test extends TestCase
 
     public function testInvalidJsonResponse(): void
     {
-        $this->transport->queueRaw('<html>502 Bad Gateway</html>', 502);
+        $this->transport->queueJson('<html>502 Bad Gateway</html>', 502);
 
         $this->expectException(ApiException::class);
         $this->expectExceptionCode(502);

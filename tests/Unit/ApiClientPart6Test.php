@@ -57,7 +57,7 @@ final class ApiClientPart6Test extends TestCase
     public function testRefusesAnUnboundedDownloadWhenFileSizeIsMissing(): void
     {
         $this->transport->queueResult(['file_id' => 'f', 'file_path' => 'videos/v.mp4']);
-        $this->transport->queueRaw(str_repeat('x', ApiClient::MAX_MEMORY_DOWNLOAD + 1));
+        $this->transport->queueJson(str_repeat('x', ApiClient::MAX_MEMORY_DOWNLOAD + 1));
 
         $this->expectException(StorageException::class);
         $this->expectExceptionMessage('in-memory download limit');
@@ -127,7 +127,7 @@ final class ApiClientPart6Test extends TestCase
         });
         $this->transport
             ->queueException(new NetworkException('down'))
-            ->queueRaw('nope', 502)
+            ->queueJson('nope', 502)
             ->queueResult(['id' => 1, 'is_bot' => true, 'first_name' => 'Bot', 'username' => 'retried']);
 
         $me = $client->getMe();

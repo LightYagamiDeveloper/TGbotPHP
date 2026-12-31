@@ -156,19 +156,19 @@ final class Router
     /**
      * @param array<string, mixed> $stateData
      */
-    public function handleMessage(stdClass $message, ?string $state = null, array $stateData = []): bool
+    private function handleMessage(stdClass $message, ?string $state = null, array $stateData = []): bool
     {
         $route = $this->messages->resolve($message, $state, $stateData, $this->botUsername);
 
         return $route === false || $this->run($route, $message);
     }
 
-    public function handleCallback(stdClass $callback): bool
+    private function handleCallback(stdClass $callback): bool
     {
         return $this->run($this->callbacks->find(Value::string(Value::path($callback, 'data'))), $callback);
     }
 
-    public function handleInlineQuery(stdClass $query): bool
+    private function handleInlineQuery(stdClass $query): bool
     {
         return $this->run($this->inlineQueries->find(Value::string(Value::path($query, 'query'))), $query);
     }

@@ -37,7 +37,7 @@ $pages = (int) ceil(count($products) / $perPage);
 $render = function (int $page) use ($products, $perPage): string {
     $lines = array_slice($products, ($page - 1) * $perPage, $perPage);
 
-    return Formatter::bold("Menu, page $page") . "\n" . implode("\n", array_map(Formatter::escape(...), $lines));
+    return Formatter::wrap('b', "Menu, page $page") . "\n" . implode("\n", array_map(Formatter::escape(...), $lines));
 };
 
 $bot->command('menu', function (stdClass $message, Bot $bot) use ($render, $pages): void {

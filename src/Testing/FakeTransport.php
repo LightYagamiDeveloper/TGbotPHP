@@ -61,19 +61,14 @@ final class FakeTransport implements TransportInterface
     }
 
     /**
-     * Queue an arbitrary JSON body.
+     * Queue an arbitrary JSON body or raw response body.
      *
-     * @param array<string, mixed> $body Decoded response body
+     * @param array<string, mixed>|string $body Decoded response body or raw string
      */
-    public function queueJson(array $body, int $status = 200): self
+    public function queueJson(array|string $body, int $status = 200): self
     {
-        return $this->queueRaw(json_encode($body, JSON_THROW_ON_ERROR), $status);
-    }
-
-    /** Queue a raw response body. */
-    public function queueRaw(string $body, int $status = 200): self
-    {
-        $this->queue[] = new HttpResponse($status, $body);
+        $raw = is_string($body) ? $body : json_encode($body, JSON_THROW_ON_ERROR);
+        $this->queue[] = new HttpResponse($status, $raw);
 
         return $this;
     }
@@ -177,13 +172,6 @@ final class FakeTransport implements TransportInterface
     public function requests(): array
     {
         return $this->requests;
-    }
-
-    /** Forget the recorded requests and the queued responses. */
-    public function reset(): void
-    {
-        $this->requests = [];
-        $this->queue = [];
     }
 
     /**

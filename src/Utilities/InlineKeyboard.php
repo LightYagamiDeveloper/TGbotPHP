@@ -48,33 +48,6 @@ final class InlineKeyboard implements JsonSerializable
         return $this;
     }
 
-    /** Add a switch-to-inline button for the current chat or any chat. */
-    public function switchInline(string $text, string $query = '', bool $currentChat = false): self
-    {
-        $this->current[] = [
-            'text' => $text,
-            $currentChat ? 'switch_inline_query_current_chat' : 'switch_inline_query' => $query,
-        ];
-
-        return $this;
-    }
-
-    /** Add a copy-text button to the current row. */
-    public function copyText(string $text, string $copy): self
-    {
-        $this->current[] = ['text' => $text, 'copy_text' => ['text' => $copy]];
-
-        return $this;
-    }
-
-    /** Add a payment button to the current row. */
-    public function pay(string $text): self
-    {
-        $this->current[] = ['text' => $text, 'pay' => true];
-
-        return $this;
-    }
-
     /**
      * Add a raw InlineKeyboardButton object.
      *

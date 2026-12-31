@@ -98,7 +98,7 @@ final class BotPart6Test extends TestCase
         $previous = ini_set('error_log', self::nullLog());
 
         try {
-            $transport->queueRaw('down', 503);
+            $transport->queueJson('down', 503);
             self::assertTrue($bot->handle(Updates::json(Updates::message('/start')), null));
             $transport->queueError(429, 'Too Many Requests', ['retry_after' => 15]);
             self::assertTrue($bot->handle(Updates::json(Updates::message('/start')), null));

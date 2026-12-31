@@ -263,7 +263,7 @@ InlineKeyboard::make()
     ->button('Buy', 'buy:42')->url('Site', 'https://example.com')
     ->row()
     ->webApp('Open app', 'https://example.com/app')
-    ->switchInline('Share', 'query');
+    ->raw(['text' => 'Share', 'switch_inline_query' => 'query']);
 ```
 
 ### Formatting (HTML parse mode)
@@ -272,8 +272,8 @@ InlineKeyboard::make()
 use TGbotPHP\Utilities\Formatter;
 
 Formatter::escape($userInput);
-Formatter::bold('x'); Formatter::italic('x'); Formatter::underline('x'); Formatter::strike('x');
-Formatter::spoiler('x'); Formatter::code('x'); Formatter::pre($code, 'php'); Formatter::quote('x', expandable: true);
+Formatter::wrap('b', 'x'); Formatter::wrap('i', 'x'); Formatter::wrap('u', 'x'); Formatter::wrap('s', 'x');
+Formatter::wrap('tg-spoiler', 'x'); Formatter::wrap('code', 'x'); Formatter::pre($code, 'php'); Formatter::quote('x', expandable: true);
 Formatter::link('text', 'https://...'); Formatter::mention($userId, $name);
 Formatter::escapeMarkdownV2($text);
 ```

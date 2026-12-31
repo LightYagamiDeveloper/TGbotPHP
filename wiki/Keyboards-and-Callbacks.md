@@ -34,7 +34,7 @@ $keyboard = InlineKeyboard::make()
     ->url('Open the shop', 'https://example.com/shop')
     ->row()
     ->webApp('Pay in the app', 'https://example.com/app')
-    ->switchInline('Share', 'order 42');
+    ->raw(['text' => 'Share', 'switch_inline_query' => 'order 42']);
 ```
 
 | Method | Button |
@@ -122,7 +122,7 @@ tags and escapes the text inside them:
 ```php
 use TGbotPHP\Utilities\Formatter;
 
-$text = Formatter::bold('Order #42') . "\n"
+$text = Formatter::wrap('b', 'Order #42') . "\n"
     . 'Customer: ' . Formatter::mention($userId, $name) . "\n"
     . 'Notes: ' . Formatter::escape($notes) . "\n"
     . Formatter::link('Track the parcel', $trackingUrl) . "\n"

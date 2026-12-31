@@ -97,7 +97,11 @@ final class BotTester
     /** Forget the requests sent so far. */
     public function reset(): self
     {
-        $this->transport->reset();
+        $ref = new \ReflectionClass($this->transport);
+        foreach (['requests' => [], 'queue' => []] as $property => $value) {
+            $prop = $ref->getProperty($property);
+            $prop->setValue($this->transport, $value);
+        }
 
         return $this;
     }

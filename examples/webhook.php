@@ -61,7 +61,7 @@ $bot->middleware((new RateLimiter($cache))->middleware(20, 60));
 $bot->command('start', function (stdClass $message, Bot $bot): void {
     $bot->reply(
         $message,
-        'Hi ' . Formatter::bold(Value::string(Value::path($message, 'from', 'first_name'), 'there'))
+        'Hi ' . Formatter::wrap('b', Value::string(Value::path($message, 'from', 'first_name'), 'there'))
             . '! What should I call you?',
     );
     $bot->setState($message, 'ask_name');

@@ -39,7 +39,7 @@ final class ApiClientPart5Test extends TestCase
 
     public function testFetchUpdatesDecodesObjectsLikeWebhooks(): void
     {
-        $this->transport->queueRaw(
+        $this->transport->queueJson(
             '{"ok":true,"result":[{"update_id":7,"callback_query":{"id":"q","data":"x",'
             . '"message":{"reply_markup":{"inline_keyboard":[[{"text":"Play","callback_game":{}}]]}}}}]}',
         );
@@ -114,7 +114,7 @@ final class ApiClientPart5Test extends TestCase
 
     public function testInvalidJsonResponsesAreReported(): void
     {
-        $this->transport->queueRaw('<html>Bad Gateway</html>', 502);
+        $this->transport->queueJson('<html>Bad Gateway</html>', 502);
 
         try {
             $this->client->getMe();
@@ -124,7 +124,7 @@ final class ApiClientPart5Test extends TestCase
             self::assertSame(502, $e->getCode());
         }
 
-        $this->transport->queueRaw('', 504);
+        $this->transport->queueJson('', 504);
         $this->expectExceptionMessage('Empty response from Telegram API (HTTP 504)');
         $this->client->getMe();
     }
@@ -157,7 +157,7 @@ final class ApiClientPart5Test extends TestCase
                 $this->transport,
             );
             // A proxy error page: real line breaks that could forge log entries
-            $this->transport->queueRaw("<html>\n[2030-01-01 00:00:00] forged\n</html>", 502);
+            $this->transport->queueJson("<html>\n[2030-01-01 00:00:00] forged\n</html>", 502);
 
             try {
                 $client->sendDocument(1, InputFile::fromContents('data', 'notes.txt'), 'caption');

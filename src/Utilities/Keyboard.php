@@ -12,7 +12,7 @@ use InvalidArgumentException;
  * Static helpers build complete markups from "text => callback data" maps.
  * For mixed buttons use the fluent builder:
  *
- *     Keyboard::inlineBuilder()
+ *     InlineKeyboard::make()
  *         ->button('Yes', 'confirm:yes')->button('No', 'confirm:no')
  *         ->row()
  *         ->url('Docs', 'https://core.telegram.org/bots/api');
@@ -47,15 +47,6 @@ class Keyboard
     }
 
     /**
-     * @param array<int|string, string> $buttons text => callback data
-     * @return array{inline_keyboard: array<int, array<int, array<string, string>>>}
-     */
-    public static function row(array $buttons): array
-    {
-        return self::inline($buttons);
-    }
-
-    /**
      * Callback buttons laid out in a grid.
      *
      * @param array<int|string, string> $buttons text => callback data
@@ -69,15 +60,6 @@ class Keyboard
             static fn(array $chunk): array => self::callbackButtons($chunk),
             array_chunk($buttons, $cols, true),
         )];
-    }
-
-    /**
-     * @param array<int|string, string> $items text => callback data
-     * @return array{inline_keyboard: array<int, array<int, array<string, string>>>}
-     */
-    public static function menu(array $items, int $itemsPerRow = 1): array
-    {
-        return self::grid($items, $itemsPerRow);
     }
 
     /**
@@ -191,12 +173,6 @@ class Keyboard
     public static function webAppButton(string $text, string $url): array
     {
         return ['text' => $text, 'web_app' => ['url' => $url]];
-    }
-
-    /** Fluent inline keyboard builder. */
-    public static function inlineBuilder(): InlineKeyboard
-    {
-        return new InlineKeyboard();
     }
 
     /**

@@ -9,7 +9,7 @@ namespace TGbotPHP\Utilities;
  *
  * Always escape user supplied text before embedding it in formatted messages.
  *
- *     $bot->sendMessage($chatId, Formatter::bold('Hello') . ' ' . Formatter::escape($name));
+ *     $bot->sendMessage($chatId, Formatter::wrap('b', 'Hello') . ' ' . Formatter::escape($name));
 */
 final class Formatter
 {
@@ -30,40 +30,10 @@ final class Formatter
         return (string) preg_replace('/([_*\[\]()~`>#+\-=|{}.!\\\\])/', '\\\\$1', $text);
     }
 
-    /** Wrap escaped text in a bold tag. */
-    public static function bold(string $text): string
+    /** Wrap escaped text in an HTML tag (b, i, u, s, tg-spoiler, code...). */
+    public static function wrap(string $tag, string $text): string
     {
-        return '<b>' . self::escape($text) . '</b>';
-    }
-
-    /** Wrap escaped text in an italic tag. */
-    public static function italic(string $text): string
-    {
-        return '<i>' . self::escape($text) . '</i>';
-    }
-
-    /** Wrap escaped text in an underline tag. */
-    public static function underline(string $text): string
-    {
-        return '<u>' . self::escape($text) . '</u>';
-    }
-
-    /** Wrap escaped text in a strikethrough tag. */
-    public static function strike(string $text): string
-    {
-        return '<s>' . self::escape($text) . '</s>';
-    }
-
-    /** Wrap escaped text in a spoiler tag. */
-    public static function spoiler(string $text): string
-    {
-        return '<tg-spoiler>' . self::escape($text) . '</tg-spoiler>';
-    }
-
-    /** Wrap escaped text in an inline code tag. */
-    public static function code(string $text): string
-    {
-        return '<code>' . self::escape($text) . '</code>';
+        return '<' . $tag . '>' . self::escape($text) . '</' . $tag . '>';
     }
 
     /** Wrap escaped text in a preformatted block, optionally with a language. */

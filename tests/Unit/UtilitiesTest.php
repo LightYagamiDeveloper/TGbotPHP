@@ -67,7 +67,7 @@ final class UtilitiesTest extends TestCase
             array_map(count(...), Keyboard::grid($buttons, 0)['inline_keyboard']),
             'At least one per row',
         );
-        self::assertSame([1, 1, 1], array_map(count(...), Keyboard::menu($buttons)['inline_keyboard']));
+        self::assertSame([1, 1, 1], array_map(count(...), Keyboard::grid($buttons, 1)['inline_keyboard']));
         self::assertSame(
             ['text' => 'Docs', 'url' => 'https://x.y'],
             Keyboard::links(['Docs' => 'https://x.y'])['inline_keyboard'][0][0],
@@ -123,7 +123,7 @@ final class UtilitiesTest extends TestCase
 
     public function testFormatterEscapesUserInput(): void
     {
-        self::assertSame('<b>&lt;script&gt; &amp; co</b>', Formatter::bold('<script> & co'));
+        self::assertSame('<b>&lt;script&gt; &amp; co</b>', Formatter::wrap('b', '<script> & co'));
         // Telegram rejects &apos;: only &lt; &gt; &amp; &quot; and numeric entities are supported
         self::assertSame('it&#039;s &quot;ok&quot;', Formatter::escape('it\'s "ok"'));
         self::assertSame('<a href="https://x.y/?a=1&amp;b=2">x</a>', Formatter::link('x', 'https://x.y/?a=1&b=2'));
@@ -235,11 +235,11 @@ final class UtilitiesTest extends TestCase
 
     public function testFormatterTags(): void
     {
-        self::assertSame('<i>a&lt;b</i>', Formatter::italic('a<b'));
-        self::assertSame('<u>u</u>', Formatter::underline('u'));
-        self::assertSame('<s>s</s>', Formatter::strike('s'));
-        self::assertSame('<tg-spoiler>x</tg-spoiler>', Formatter::spoiler('x'));
-        self::assertSame('<code>&lt;?php</code>', Formatter::code('<?php'));
+        self::assertSame('<i>a&lt;b</i>', Formatter::wrap('i', 'a<b'));
+        self::assertSame('<u>u</u>', Formatter::wrap('u', 'u'));
+        self::assertSame('<s>s</s>', Formatter::wrap('s', 's'));
+        self::assertSame('<tg-spoiler>x</tg-spoiler>', Formatter::wrap('tg-spoiler', 'x'));
+        self::assertSame('<code>&lt;?php</code>', Formatter::wrap('code', '<?php'));
         self::assertSame('<pre>a &amp; b</pre>', Formatter::pre('a & b'));
         self::assertSame('<blockquote>q</blockquote>', Formatter::quote('q'));
         self::assertSame('<blockquote expandable>q</blockquote>', Formatter::quote('q', expandable: true));
@@ -248,11 +248,11 @@ final class UtilitiesTest extends TestCase
     public function testInlineKeyboardButtonKinds(): void
     {
         $keyboard = InlineKeyboard::make()
-            ->switchInline('Share', 'cats')
-            ->switchInline('Here', currentChat: true)
+            ->raw(['text' => 'Share', 'switch_inline_query' => 'cats'])
+            ->raw(['text' => 'Here', 'switch_inline_query_current_chat' => ''])
             ->row()
-            ->copyText('Copy', 'PROMO-42')
-            ->pay('Pay')
+            ->raw(['text' => 'Copy', 'copy_text' => ['text' => 'PROMO-42']])
+            ->raw(['text' => 'Pay', 'pay' => true])
             ->raw(['text' => 'Game', 'callback_game' => new \stdClass()]);
 
         self::assertSame(
