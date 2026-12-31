@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace TGbotPHP\Tests\Unit;
 
 use JsonSerializable;
-use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use ReflectionClass;
 use ReflectionMethod;
@@ -16,10 +15,8 @@ use TGbotPHP\Core\Config;
 use TGbotPHP\Core\RetryPolicy;
 use TGbotPHP\Core\UpdateParser;
 use TGbotPHP\Exceptions\ApiException;
-use TGbotPHP\Exceptions\StorageException;
 use TGbotPHP\Framework\Bot;
 use TGbotPHP\Security\LogRedactor;
-use TGbotPHP\Security\WebhookValidator;
 use TGbotPHP\Support\Payload;
 use TGbotPHP\Support\PrivateFile;
 use TGbotPHP\Support\Value;
@@ -27,8 +24,6 @@ use TGbotPHP\Testing\FakeTransport;
 use TGbotPHP\Testing\FakeUpdate;
 use TGbotPHP\Tests\Support\RuntimeControls;
 use TGbotPHP\Tests\Support\Updates;
-use TGbotPHP\Utilities\Keyboard;
-use TGbotPHP\Utilities\MessageParser;
 
 final class FullCoverageTest extends TestCase
 {

@@ -5,16 +5,11 @@ declare(strict_types=1);
 namespace TGbotPHP\Tests\Unit;
 
 use PHPUnit\Framework\TestCase;
-use stdClass;
 use TGbotPHP\Core\Config;
 use TGbotPHP\Core\RetryPolicy;
-use TGbotPHP\Exceptions\ApiException;
-use TGbotPHP\Exceptions\NetworkException;
 use TGbotPHP\Framework\Bot;
 use TGbotPHP\Framework\Runner\LongPolling;
-use TGbotPHP\Support\Value;
 use TGbotPHP\Testing\FakeTransport;
-use TGbotPHP\Tests\Support\HandlerFailure;
 use TGbotPHP\Tests\Support\NullLogTrait;
 use TGbotPHP\Tests\Support\Updates;
 

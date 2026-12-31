@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace TGbotPHP\Security;
 
 use LogicException;
-use SodiumException;
 
 /**
  * Validation of Telegram Mini App (Web App) init data.

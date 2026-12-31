@@ -8,18 +8,12 @@ use PHPUnit\Framework\TestCase;
 use stdClass;
 use TGbotPHP\Cache\ArrayCache;
 use TGbotPHP\Core\Config;
-use TGbotPHP\Core\RetryPolicy;
-use TGbotPHP\Core\UpdateParser;
 use TGbotPHP\Exceptions\ApiException;
-use TGbotPHP\Exceptions\InvalidTokenException;
 use TGbotPHP\Framework\Bot;
-use TGbotPHP\Plugin\BotPluginInterface;
 use TGbotPHP\Support\Value;
 use TGbotPHP\Testing\FakeTransport;
-use TGbotPHP\Tests\Support\HandlerFailure;
 use TGbotPHP\Tests\Support\NullLogTrait;
 use TGbotPHP\Tests\Support\Updates;
-use TGbotPHP\Utilities\BotBuilder;
 
 final class BotPart3Test extends TestCase
 {

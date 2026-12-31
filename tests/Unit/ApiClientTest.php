@@ -4,21 +4,13 @@ declare(strict_types=1);
 
 namespace TGbotPHP\Tests\Unit;
 
-use CURLStringFile;
 use PHPUnit\Framework\TestCase;
 use TGbotPHP\Core\ApiClient;
 use TGbotPHP\Core\Config;
 use TGbotPHP\Core\RetryPolicy;
-use TGbotPHP\Exceptions\ApiException;
-use TGbotPHP\Exceptions\NetworkException;
-use TGbotPHP\Exceptions\StorageException;
-use TGbotPHP\Exceptions\TooManyRequestsException;
 use TGbotPHP\Support\Platform\PlatformGuard;
-use TGbotPHP\Support\Value;
 use TGbotPHP\Testing\FakeTransport;
-use TGbotPHP\Tests\Support\ParseMode;
 use TGbotPHP\Tests\Support\Updates;
-use TGbotPHP\Types\InputFile;
 use TGbotPHP\Utilities\Keyboard;
 
 final class ApiClientTest extends TestCase

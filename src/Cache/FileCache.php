@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace TGbotPHP\Cache;
 
-use JsonException;
 use TGbotPHP\Exceptions\StorageException;
 use TGbotPHP\Support\GuardedCall;
 use TGbotPHP\Support\Platform\PlatformGuard;

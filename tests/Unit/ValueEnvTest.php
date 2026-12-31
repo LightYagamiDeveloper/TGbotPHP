@@ -4,9 +4,7 @@ declare(strict_types=1);
 
 namespace TGbotPHP\Tests\Unit;
 
-use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
-use stdClass;
 use TGbotPHP\Support\SafeFileRemover;
 use TGbotPHP\Support\Value;
 

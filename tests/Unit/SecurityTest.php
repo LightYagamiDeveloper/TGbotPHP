@@ -10,7 +10,6 @@ use ReflectionMethod;
 use TGbotPHP\Core\Config;
 use TGbotPHP\Framework\Bot;
 use TGbotPHP\Framework\Runner\WebhookHandler;
-use TGbotPHP\Security\LogRedactor;
 use TGbotPHP\Security\WebhookValidator;
 use TGbotPHP\Testing\FakeTransport;
 use TGbotPHP\Tests\Support\Updates;

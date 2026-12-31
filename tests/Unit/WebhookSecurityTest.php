@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace TGbotPHP\Tests\Unit;
 
-use PHPUnit\Framework\Attributes\RequiresPhpExtension;
 use PHPUnit\Framework\TestCase;
 use ReflectionMethod;
 use TGbotPHP\Core\Config;
