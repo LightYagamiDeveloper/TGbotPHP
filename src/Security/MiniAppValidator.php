@@ -17,7 +17,6 @@ use SodiumException;
 */
 final class MiniAppValidator extends MiniAppValidatorBase
 {
-
     /**
      * Validate Telegram Web App (Mini App) init data with the bot token.
      *
